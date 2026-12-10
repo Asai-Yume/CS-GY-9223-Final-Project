@@ -1,0 +1,49 @@
+# Model names, versions and prices. Prices are USD per 1M tokens unless noted.
+# J1 uses Jev only: no LLM and no embedding model yet.
+version: 1
+
+jev:
+  provider: TypeSafe AI
+  model: jev-1.13.0
+  pin: true
+  sdk: typesafe-sdk==0.7.6
+  price_usd_per_1m_input_tokens: 0.042
+  price_usd_per_1m_output_tokens: 0.0
+  price_source: https://docs.typesafe.ai/models
+  price_verified_on: 2026-12-05
+  observed_billed_price_usd_per_1m_input_tokens: 0.040
+  observed_billed_amount_usd_j1: 0.36
+  observed_billed_source: "TypeSafe dashboard (team-reported, 2026-12-05)"
+  observed_billed_note: >-
+    J1 used 8,972,672 input tokens: $0.3769 at the official $0.042/Mtok and
+    $0.3589 at $0.040/Mtok. The dashboard's $0.36 is consistent with $0.040/Mtok
+    (implied $0.0401/Mtok), not with $0.042/Mtok. There is no documented public
+    usage/billing API; the SDK exposes system_one and models only. The ledger
+    reports both prices and the J2 budget guard uses $0.042/Mtok conservatively.
+  context_length_per_question: 32000
+  notes: >-
+    The official TypeSafe models page (fetched 2026-12-05) lists Jev 1.13
+    (jev-1.13.0) and Jev 1.14 (jev-1.14.0) at $42 per Btok = $0.042 per Mtok
+    input; output tokens are free. The brief pins jev-1.13.0, which is still
+    listed. Log response.model on every call to catch a silent alias change.
+
+# J5 DeepSeek oracle. Peak rates are used for budget guards.
+llm:
+  provider: DeepSeek
+  model: deepseek-flash
+  model_version: DeepSeek-V4.1-Flash-1017
+  base_url: https://api.deepseek.com
+  thinking: disabled
+  temperature: 0
+  price_usd_per_1m_input_tokens: 0.30
+  price_usd_per_1m_output_tokens: 1.20
+  offpeak_price_usd_per_1m_input_tokens: 0.15
+  offpeak_price_usd_per_1m_output_tokens: 0.60
+  price_source: https://api-docs.deepseek.com/quick_start/pricing/
+  price_verified_on: 2026-12-09
+
+embedding:
+  model: null
+  dimensions: null
+  price: null
+  price_source: null

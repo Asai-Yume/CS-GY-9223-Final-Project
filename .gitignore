@@ -1,0 +1,81 @@
+# Secrets — never commit; .env.example is the only env file tracked.
+.env
+.env.*
+!.env.example
+kaggle.json
+**/kaggle.json
+
+# Data, caches, models and embeddings
+data/
+cache/
+models/
+*.npy
+*.npz
+*.parquet
+*.feather
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Results and figures — only the append-only cost ledger is tracked.
+*.csv
+!reports/cost_ledger.csv
+reports/*.json
+reports/**/*.json
+reports/*.parquet
+reports/**/*.parquet
+reports/figures/
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.pdf
+runs/
+outputs/
+results/
+artifacts/
+
+# Logs, including API call logs and pytest captures
+logs/
+*.log
+*.jsonl
+**/*_calls.jsonl
+
+# Python and tooling
+.venv/
+venv/
+.deps/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
+
+# Local scratch and pytest cache directories
+tmp/
+tests/_tmp/
+pytest-cache-files-*
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~

@@ -1,0 +1,124 @@
+# Dataset, pool and predicate definitions for the Jev baseline (stage J1).
+#
+# The predicate `text` strings below are copied verbatim from AGENTS.md section 4
+# and MUST NOT be edited without a DECISIONS.md entry: the LLM prompt, Jev's
+# question and the discovery sampler seed embedding all use exactly this text.
+version: 1
+
+truncate_chars: 2000
+
+seeds:
+  pool: 0
+  table: 0
+  pilot: 0
+
+pilot:
+  max_pos: 250
+  max_neg: 2000
+  stability_per_predicate: 250
+
+datasets:
+  toxic:
+    source: "Hugging Face mteb/toxic_conversations_50k"
+    hf_id: mteb/toxic_conversations_50k
+    hf_config: default
+    split: train
+    text_field: text
+    role: "Chung et al. reproduction"
+    expected_rows: 50000
+    expected_imbalance: 11.61
+    gold_rule: "label == 1"
+    predicates:
+      toxic.toxic:
+        name: toxic
+        text: "The conversation is toxic."
+        gold_column: gold_toxic
+        gold_classes: []
+        subtype: none
+
+  jigsaw:
+    source: "Kaggle jigsaw-toxic-comment-classification-challenge train.csv"
+    raw_path: data/raw/jigsaw/train.csv
+    text_field: comment_text
+    id_field: id
+    role: "Naturally rare positives"
+    expected_rows: 159571
+    gold_rule: "<column> == 1"
+    predicates:
+      jigsaw.threat:
+        name: threat
+        text: "The comment threatens violence or harm against a person or group."
+        gold_column: gold_threat
+        gold_classes: []
+        subtype: none
+        expected_positives: 478
+      jigsaw.identity_hate:
+        name: identity_hate
+        text: "The comment attacks or demeans people because of their identity, such as race, religion, ethnicity, gender, or sexual orientation."
+        gold_column: gold_identity_hate
+        gold_classes: []
+        subtype: none
+        expected_positives: 1405
+      jigsaw.severe_toxic:
+        name: severe_toxic
+        text: "The comment is severely toxic: extremely hateful, aggressive, or abusive."
+        gold_column: gold_severe_toxic
+        gold_classes: []
+        subtype: none
+        expected_positives: 1595
+
+  dbpedia:
+    source: "Hugging Face fancyzhx/dbpedia_14"
+    hf_id: fancyzhx/dbpedia_14
+    hf_config: dbpedia_14
+    split: train
+    text_fields: [title, content]
+    text_separator: ". "
+    role: "Controlled subtype benchmark"
+    expected_train_rows: 560000
+    expected_train_rows_per_class: 40000
+    pool:
+      size: 150000
+      stratified_by: class
+      seed: 0
+    predicates:
+      dbpedia.film:
+        name: film
+        text: "The article is about a film."
+        gold_column: gold_film
+        gold_classes: [Film]
+        subtype: class
+      dbpedia.plant:
+        name: plant
+        text: "The article is about a plant."
+        gold_column: gold_plant
+        gold_classes: [Plant]
+        subtype: class
+      dbpedia.organism:
+        name: organism
+        text: "The article is about a living organism."
+        gold_column: gold_organism
+        gold_classes: [Animal, Plant]
+        subtype: class
+      dbpedia.organization:
+        name: organization
+        text: "The article is about an organization."
+        gold_column: gold_organization
+        gold_classes: [Company, EducationalInstitution]
+        subtype: class
+      dbpedia.person:
+        name: person
+        text: "The article is about a person."
+        gold_column: gold_person
+        gold_classes: [Artist, Athlete, OfficeHolder]
+        subtype: class
+      dbpedia.place:
+        name: place
+        text: "The article is about a place."
+        gold_column: gold_place
+        gold_classes: [Building, NaturalPlace, Village]
+        subtype: class
+
+# Wildlife is intentionally absent: AGENTS.md section 0 does not confirm the LTS
+# data is available. Per the team's 2026-12-05 answer, J1 runs on the three
+# datasets above and the omission is recorded in DECISIONS.md D-002.
