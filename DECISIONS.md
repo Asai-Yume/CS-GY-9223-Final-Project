@@ -449,6 +449,40 @@ Each output is scored against DeepSeek (what the method believes) and gold (what
 achieved). S2/S3 use the same J3/J4 tables and seeds; S4 uses checkpoint 1,000; S5b uses
 DeepSeek to verify Jev's yeses. Date: 2026-12-09.
 
+## Stage J7
+
+**D-072 — J7 part B (the TAR baseline) is dropped.**
+Boqing's report already has heuristic and target TAR, and a second implementation would put two
+sets of TAR numbers in one report. Date: 2026-12-10.
+
+**D-073 — Toxic keeps prompt v1 for the main labels; prompt B is appendix only.**
+The J6 prompt-B ablation did not improve TPR/FPR and never replaced the main labels. Date: 2026-12-10.
+
+**D-074 — Jev is a second labeler oracle, not a replacement for DeepSeek.**
+Every replay is scored twice: against the oracle's labels (what the method believes it achieved)
+and against gold (what it achieved). Gold-scored numbers are the headline. Date: 2026-12-10.
+
+**D-075 — No DeepSeek labels for the other six filters; Jev covers all ten.**
+The extra DeepSeek pass would cost about $18 off-peak, beyond the remaining budget. The Jev
+replay is restricted to the 45 J3/J4 cells because Jev has no labels for the rest of DBpedia-14. Date: 2026-12-10.
+
+**D-076 — S5b is not replayed with Jev as the oracle.**
+Jev checking its own yeses returns S5's output. Date: 2026-12-10.
+
+**D-077 — S2's DeepSeek and Jev results stay in the Chung comparison.**
+They sit next to the gold oracle's 0.740 and Chung's 0.653. Date: 2026-12-10.
+
+**D-078 — The J6 four-worker run is recorded as a deviation; future concurrency is total.**
+J6 ran four workers × C32 (128 calls in flight) against the approved 32. It had no errors or
+429s, so there is no rerun. `fill_llm.py` gains a total in-flight limit (default 32) for future
+runs. Date: 2026-12-10.
+
+**D-079 — The J6 cost sentence is corrected.**
+The full pass was $20.05 against the $20.26 peak-price dry run, not “much cheaper.” Date: 2026-12-10.
+
+**D-080 — The $0.50 aborted-start placeholder stays, marked as an estimate.**
+The team will read the DeepSeek usage page and send the real figure; no fabricated invoice row. Date: 2026-12-10.
+
 ## Open / pending
 
 - Wildlife LTS shark data: needed for the final benchmark; owner/team to provide.
