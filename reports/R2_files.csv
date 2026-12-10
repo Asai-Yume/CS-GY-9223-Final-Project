@@ -1,0 +1,145 @@
+path,status,bytes,author,description
+ARTIFACTS.md,modified,6752,Boqing Xin,These files are **not** in git. They are needed to rerun the stages without paid calls. Kai uploads the five a
+LOG.md,modified,15627,Boqing Xin,"Running record of work, commands and spend. Newest entries at the bottom."
+README.md,modified,3253,Boqing Xin,This is the CS-GY 9223 final project of Kai Kang and Boqing Xin: a cost-and-quality study of proxy models and 
+reports/B1.md,added,1968,Boqing Xin,"The research question asks when the LLM calls avoided by a proxy cover its discovery, verification and audit c"
+research/README.md,added,1256,Boqing Xin,[Download the complete collection](https://github.com/Asai-Yume/CS-GY-9223-Final-Project/releases/download/boq
+research/boqing/README.md,added,5952,Boqing Xin,These experiments measure when a query-specific proxy saves money on semantic filtering. The main comparison i
+research/boqing/group_project/candidate-methods-plan.md,added,15836,Boqing Xin,日期：2026-12-04。状态：历史 candidate-screening draft；尚未实现或运行 experiments。
+research/boqing/group_project/cross-dataset-results.md,added,5011,Boqing Xin,更新：2026-12-09。新增DBpedia plant与Toxic Conversations的真实实验已完成并核验。当前共有DBpedia（film /plant）与Civil Comments（toxic）两个d
+research/boqing/group_project/cross-dataset-start.md,added,4442,Boqing Xin,更新：2026-12-09。目的仍是检查：**换一个 task / dataset 后，小模型帮忙筛选，加上 training、DeepSeek 和 audit 的费用，最后是否还有 payoff。**
+research/boqing/group_project/experiment-evidence-index.md,added,11431,Boqing Xin,截至 2026-12-09，本地有 21 份实验报告。下表按研究顺序列出每份报告和对应底稿。要看目前的结论，可以先读[项目同步文档](project-sync.md)、[跨数据集结果](cross-dataset-res
+research/boqing/group_project/experiments/README.md,added,16803,Boqing Xin,最新完成（2026-12-09）：[cross-dataset结果](../cross-dataset-results.md)。Plant4组与Toxic Conversations6组的真实Full scan、Rand
+research/boqing/group_project/experiments/analyze_toxic_prompt_ab.py,added,6565,Boqing Xin,"""""""Evaluate paired API responses using MTEB labels that the model did not receive."""""""
+research/boqing/group_project/experiments/budget_ab.py,added,7246,Boqing Xin,"""""""Fixed budget1000 vs2000 A/B on existing pools and real-response cache."""""""
+research/boqing/group_project/experiments/budget_ab_evaluate.py,added,13012,Boqing Xin,"""""""Budget2000 evaluator derived from frozen fresh_query_evaluate; all other policies fixed."""""""
+research/boqing/group_project/experiments/budget_grid.py,added,9288,Boqing Xin,"""""""Nineteen fixed budgets on causal sampling prefixes; reuse all existing oracle labels."""""""
+research/boqing/group_project/experiments/budget_grid_evaluate.py,added,12907,Boqing Xin,"""""""Dense budget evaluator; frozen policy, causal trajectory prefixes and exact row ledger."""""""
+research/boqing/group_project/experiments/compare_threshold_003.py,added,9496,Boqing Xin,"""""""Add a user-requested .03 gate to the frozen NN1000 audit-cost comparison."""""""
+research/boqing/group_project/experiments/confidence-routing-report.md,added,13908,Boqing Xin,日期：2026-12-08。已完成 existing-cache replay；新增 DeepSeek API calls = **0**。
+research/boqing/group_project/experiments/confidence_routing.py,added,14442,Boqing Xin,"""""""Fixed raw-score rejection gate plus the existing audit, replayed without API calls."""""""
+research/boqing/group_project/experiments/curation-detailed-results.md,added,9359,Boqing Xin,这份明细从冻结的 results / row-level scores 导出，没有重新训练或调用 API。
+research/boqing/group_project/experiments/curation-study-report.md,added,15082,Boqing Xin,命名说明（2026-12-08用户澄清）：本报告的“AI挑选”指 **simulated human curation（Codex acting as curator）**，即由Codex代替用户阅读和精选initial
+research/boqing/group_project/experiments/curation_plot.py,added,3621,Boqing Xin,"""""""Render the two distinct outcomes without conflating test quality and query cost."""""""
+research/boqing/group_project/experiments/curation_prepare.py,added,10584,Boqing Xin,"""""""Prepare a label-blind curator packet and an untouched reference evaluation pool."""""""
+research/boqing/group_project/experiments/curation_study.py,added,18809,Boqing Xin,"""""""Compare example selection with fixed LR; no network or new labeling calls."
+research/boqing/group_project/experiments/deepseek_smoke.py,added,13747,Boqing Xin,"""""""Small DBpedia/DeepSeek engineering check; not a payoff experiment."
+research/boqing/group_project/experiments/diagnose_discovery.py,added,6149,Boqing Xin,"""""""Matched NN discovery and training-label ablations; all labels from existing cache."""""""
+research/boqing/group_project/experiments/diagnose_lr.py,added,10720,Boqing Xin,"""""""Offline development diagnostics; no external requests and no final-test claims."""""""
+research/boqing/group_project/experiments/evaluate_plant.py,added,16319,Boqing Xin,"""""""Fixed-policy plant replay with separate standalone LR and final-query metrics."""""""
+research/boqing/group_project/experiments/evaluate_scale_query.py,added,5407,Boqing Xin,"""""""Reuse the frozen evaluator for both prespecified sizes; no retuning or API calls."""""""
+research/boqing/group_project/experiments/evaluate_toxic.py,added,16640,Boqing Xin,"""""""Fixed-policy toxic replay with separate standalone LR and final-query metrics."""""""
+research/boqing/group_project/experiments/export_curation_details.py,added,12635,Boqing Xin,"""""""Export readable run counts and errors from frozen results; no fitting or API calls."""""""
+research/boqing/group_project/experiments/fresh-query-report.md,added,7316,Boqing Xin,日期：2026-12-08。已完成新10k DBpedia film query的真实DeepSeek full scan、固定LR policies与独立provenance检查。
+research/boqing/group_project/experiments/fresh_query_evaluate.py,added,12480,Boqing Xin,"""""""Evaluate the prespecified policies on the new query, without tuning or API calls."""""""
+research/boqing/group_project/experiments/fresh_query_scan.py,added,10256,Boqing Xin,"""""""Prepare and scan one fresh 10k/1% query after freezing the chosen LR policy."""""""
+research/boqing/group_project/experiments/grid_ab.py,added,19307,Boqing Xin,"""""""Predeclared rare-positive grid plus fixed Query-guided discovery comparison."""""""
+research/boqing/group_project/experiments/grid_ab_scan.py,added,5115,Boqing Xin,"""""""Query only the25 supplemental negatives for the frozen prevalence grid."""""""
+research/boqing/group_project/experiments/lr-diagnosis-report.md,added,10591,Boqing Xin,日期：2026-12-08。状态：**使用现有 10k development pool / oracle cache 完成离线诊断，新增 API calls=0。** 这是 development evidence；c
+research/boqing/group_project/experiments/lr-stage-diagnostics-report.md,added,15028,Boqing Xin,日期：2026-12-09。没有新 data 或 API calls；旧 experiments、criteria、routing threshold与cost ledger保持不变。
+research/boqing/group_project/experiments/lr_stage_diagnostics.py,added,20313,Boqing Xin,"""""""Retrospective LR-only evaluation and stage attribution; read existing experiments only."""""""
+research/boqing/group_project/experiments/pilot-10k-report.md,added,7975,Boqing Xin,日期：2026-12-07。已完成 fixed 10k / 1% pool 的 Full DeepSeek scan，以及 Random LR + audit / fallback 的 15 个 cached-oracl
+research/boqing/group_project/experiments/pilot_scan.py,added,11372,Boqing Xin,"""""""Build and scan the fixed 10k/1% DBpedia development pool. No LR/audit claims."""""""
+research/boqing/group_project/experiments/plant-payoff-report.md,added,7266,Boqing Xin,更新：2026-12-09。真实 Full DeepSeek scan 与 Random / NN LR comparison 已完成；保留 LR 单独效果、最终 query 效果、各阶段 cost。不是 gold-la
+research/boqing/group_project/experiments/plant_experiment.py,added,8086,Boqing Xin,"""""""Frozen inputs/configuration and local embeddings for the plant transfer study."""""""
+research/boqing/group_project/experiments/plot_confidence_routing.py,added,3158,Boqing Xin,"""""""Plot original matched runs and the separate audit-randomness diagnostic."""""""
+research/boqing/group_project/experiments/plot_toxic_deep_dive.py,added,3662,Boqing Xin,"""""""Plot human vote agreement and the cost of routing on the natural query pool."""""""
+research/boqing/group_project/experiments/prepare_plant_pilot.py,added,10142,Boqing Xin,"""""""Prepare disjoint DBpedia plant pools locally; no model/API calls or results."
+research/boqing/group_project/experiments/proxy_pilot.py,added,8610,Boqing Xin,"""""""Frozen MiniLM + random LR and the planned finite-population audit replay."""""""
+research/boqing/group_project/experiments/rare-positive-grid-ab-report.md,added,19376,Boqing Xin,本轮新增0.5% /0.2% /0.05%各10k /50k setting；原1% /0.1%的Random /NN结果直接引用。Query-guided在全部10个settings补上相同budget /routin
+research/boqing/group_project/experiments/rarity-query-report.md,added,12468,Boqing Xin,日期：2026-12-08。完成10k /50k的0.1% comparison；只新增450条DeepSeek labels，其余复用同一request configuration的真实responses。
+research/boqing/group_project/experiments/rarity_query.py,added,19478,Boqing Xin,"""""""Controlled1%->0.1% replay: preserve N and99.1% of rows, query450 new negatives."""""""
+research/boqing/group_project/experiments/repair_toxic_format.py,added,4014,Boqing Xin,"""""""Apply the recorded one-retry format policy without consulting any labels."""""""
+research/boqing/group_project/experiments/report_budget_ab.py,added,17769,Boqing Xin,"""""""Budget/prevalence heatmaps and paired cost/quality comparisons from verified runs."""""""
+research/boqing/group_project/experiments/report_budget_grid.py,added,19706,Boqing Xin,"""""""Dense budget heatmaps, cost curves and descriptive best-on-grid selections."""""""
+research/boqing/group_project/experiments/report_fresh_query.py,added,12658,Boqing Xin,"""""""Report the frozen fresh-query confirmation, including unsuccessful runs."""""""
+research/boqing/group_project/experiments/report_grid_ab.py,added,18123,Boqing Xin,"""""""Summarize prevalence and fixed-policy discovery A/B, including failed cells."""""""
+research/boqing/group_project/experiments/report_lr_stage_diagnostics.py,added,30152,Boqing Xin,"""""""Plot LR learning separately from oracle-assisted query quality and API cost."""""""
+research/boqing/group_project/experiments/report_rarity_query.py,added,15324,Boqing Xin,"""""""Report unchanged-policy rarity sensitivity; distinguish savings from feasibility."""""""
+research/boqing/group_project/experiments/report_scale_query.py,added,17644,Boqing Xin,"""""""Report the prespecified nested10k/50k study without selecting new settings."""""""
+research/boqing/group_project/experiments/report_threshold_sweep.py,added,9544,Boqing Xin,"""""""Write the complete threshold table and export a standalone cost figure."""""""
+research/boqing/group_project/experiments/report_toxic_b_scale.py,added,6208,Boqing Xin,"""""""Build the transfer table and paired-scale research figure from completed runs."""""""
+research/boqing/group_project/experiments/report_toxic_prompt_b_payoff.py,added,6042,Boqing Xin,"""""""Summarize the measured API savings at different tolerances for quality loss."""""""
+research/boqing/group_project/experiments/report_transfer.py,added,15351,Boqing Xin,"""""""Report completed transfer studies without rerunning models or APIs."""""""
+research/boqing/group_project/experiments/requirements-pilot.txt,added,209,Boqing Xin,numpy==1.24.1
+research/boqing/group_project/experiments/scale-query-report.md,added,12822,Boqing Xin,日期：2026-12-08。已完成真实50k DeepSeek non-thinking scan，两个预设sizes的20个LR fits、840次policy replay与逐条provenance检查。
+research/boqing/group_project/experiments/scale_query.py,added,17350,Boqing Xin,"""""""Frozen 50k/1% scale study with a prespecified nested 10k control."""""""
+research/boqing/group_project/experiments/scan_plant.py,added,11815,Boqing Xin,"""""""One resumable real plant scan; cache all responses and account for every attempt."""""""
+research/boqing/group_project/experiments/scan_toxic.py,added,11860,Boqing Xin,"""""""One resumable real toxic scan; cache all responses and account for every attempt."""""""
+research/boqing/group_project/experiments/smoke-report.md,added,4778,Boqing Xin,Run date：2026-12-07（Asia/Shanghai）。Status：**100-row live smoke + offline replay 已完成**。本轮使用真实 API；尚未完成 10k Full
+research/boqing/group_project/experiments/sweep_threshold_005.py,added,10493,Boqing Xin,"""""""Frozen-model threshold sensitivity in .005 increments, using only cached labels."""""""
+research/boqing/group_project/experiments/threshold-003-report.md,added,4984,Boqing Xin,日期：2026-12-08。用户在看到0.01 /0.05结果后提出测试0.03；本轮是追加 development analysis，新增 API calls=0、新增 model fits=0。
+research/boqing/group_project/experiments/threshold-grid-report.md,added,7565,Boqing Xin,"日期：2026-12-08。已完成24个 thresholds ×5个 frozen models ×20次 audit draws，共2,400次 cache replay；新增 API calls=0、新增 mode"
+research/boqing/group_project/experiments/toxic-b-scale-results.md,added,7441,Boqing Xin,"**大样本支持约 14% 的 API savings，也改变了对上轮结果的解释。** 在 1,200 条上省 14.66% 的那套 Query-guided 设置，到新的 10,000 条和另外的 38,642 条上都省"
+research/boqing/group_project/experiments/toxic-deep-dive.md,added,8609,Boqing Xin,"**DeepSeek 把 18,995 条评论判为 toxic，其中 3,371 条符合 dataset 的人工标准。** 这个分歧发生在 Full scan，早于挑选 training examples。它同时影响 N"
+research/boqing/group_project/experiments/toxic-payoff-report.md,added,10429,Boqing Xin,更新：2026-12-09。真实 Full DeepSeek scan 与 Random / NN LR comparison 已完成；保留 LR 单独效果、最终 query 效果、各阶段 cost。不是 gold-la
+research/boqing/group_project/experiments/toxic-prompt-ab.md,added,5127,Boqing Xin,"把人工投票规则写进 prompt 后，同一批 1,200 条评论上的 **Precision 从 20.43% 升到 26.94%，Recall 从 83.19% 降到 70.80%**。新 prompt 净减少 149"
+research/boqing/group_project/experiments/toxic-prompt-b-payoff.md,added,6729,Boqing Xin,"在同一批 1,200 条评论上，Full DeepSeek B scan 的 API cost 是 **¥0.2463**，对人工 labels 的 **Precision 为 26.94%，Recall 为 70.80"
+research/boqing/group_project/experiments/toxic-routing-optimization.md,added,7718,Boqing Xin,"在 38,642 条未参与选阈值的评论上，让小模型同时处理低分和高分评论、把中间分数交给 DeepSeek，并对两端进行 audit，平均每次查询的总成本从 **¥4.17 降到 ¥3.48，省 16.6%**。按人工 "
+research/boqing/group_project/experiments/toxic_b_scale_evaluate.py,added,12244,Boqing Xin,"""""""Transfer pilot policies and independently validate development-selected policies."""""""
+research/boqing/group_project/experiments/toxic_b_scale_scan.py,added,11986,Boqing Xin,"""""""Expand the frozen Toxic prompt B, reusing the 1,200 paid pilot responses."""""""
+research/boqing/group_project/experiments/toxic_deep_dive.py,added,14739,Boqing Xin,"""""""Offline analysis of votes, discovery, training labels and routing on Toxic Conversations."""""""
+research/boqing/group_project/experiments/toxic_experiment.py,added,12576,Boqing Xin,"""""""Frozen Toxic Conversations transfer data, configuration and embeddings."""""""
+research/boqing/group_project/experiments/toxic_prompt_ab.py,added,7034,Boqing Xin,"""""""Prepare or run the paired, live Toxic Conversations prompt experiment."""""""
+research/boqing/group_project/experiments/toxic_prompt_b_payoff.py,added,15069,Boqing Xin,"""""""Offline cost/quality replay on the 1,200 live Toxic prompt-B responses."""""""
+research/boqing/group_project/experiments/toxic_vote_match.py,added,4215,Boqing Xin,"""""""Match MTEB comments to the Google release of the original Civil Comments votes."""""""
+research/boqing/group_project/experiments/training-budget-ab-report.md,added,18533,Boqing Xin,本轮只增加training budget；保持原10个DBpedia film pools、三种samplers、初始100条、batch10、20% exploration、frozen MiniLM、balanced
+research/boqing/group_project/experiments/training-budget-grid-report.md,added,12718,Boqing Xin,"Budgets：100, 200, 300, 400, 500, 750, 1,000, 1,250, 1,500, 1,750, 2,000, 2,250, 2,500, 2,750, 3,000, 3,500, 4,"
+research/boqing/group_project/experiments/verify_budget_ab.py,added,10245,Boqing Xin,"""""""Independent row-ledger, audit and paired-prefix verification for budget2000."""""""
+research/boqing/group_project/experiments/verify_budget_grid.py,added,14182,Boqing Xin,"""""""Verify all dense-grid ledgers, causal prefixes and unchanged baselines."""""""
+research/boqing/group_project/experiments/verify_confidence_routing.py,added,7458,Boqing Xin,"""""""Reconstruct gate/audit provenance; quantify audit randomness without selecting lucky seeds."""""""
+research/boqing/group_project/experiments/verify_curation_study.py,added,5557,Boqing Xin,"""""""Check label accounting, split isolation, cached-baseline reproduction and outputs."""""""
+research/boqing/group_project/experiments/verify_fresh_query.py,added,6188,Boqing Xin,"""""""Verify fresh-data exclusion, real-response accounting, and replay provenance."""""""
+research/boqing/group_project/experiments/verify_grid_ab.py,added,13336,Boqing Xin,"""""""Verify grid inputs, label isolation, all new policy ledgers and unchanged comparisons."""""""
+research/boqing/group_project/experiments/verify_lr_stage_diagnostics.py,added,7703,Boqing Xin,"""""""Independently verify fixed-evaluation predictions, denominators and unchanged sources."""""""
+research/boqing/group_project/experiments/verify_plant_payoff.py,added,6868,Boqing Xin,"""""""Independently check coefficients, row-level outputs, stages and API accounting."""""""
+research/boqing/group_project/experiments/verify_plant_preparation.py,added,4755,Boqing Xin,"""""""Check prepared plant inputs against original parquet records and old pools."""""""
+research/boqing/group_project/experiments/verify_rarity_query.py,added,13164,Boqing Xin,"""""""Verify the controlled rarity study with the same row-level audit/cost checks."""""""
+research/boqing/group_project/experiments/verify_scale_query.py,added,12276,Boqing Xin,"""""""Verify the frozen scale study, label isolation, and per-row cost accounting."""""""
+research/boqing/group_project/experiments/verify_threshold_sweep.py,added,4637,Boqing Xin,"""""""Independently reconstruct the sweep's paid rows, outputs, and cost ledger."""""""
+research/boqing/group_project/experiments/verify_toxic_b_scale_policies.py,added,6586,Boqing Xin,"""""""Independently check accounting and refit representative policies against row receipts."""""""
+research/boqing/group_project/experiments/verify_toxic_b_scale_scan.py,added,5710,Boqing Xin,"""""""Check original API receipts and score Full B and historical A on matched comments."""""""
+research/boqing/group_project/experiments/verify_toxic_payoff.py,added,8040,Boqing Xin,"""""""Independently check coefficients, row-level outputs, stages and API accounting."""""""
+research/boqing/group_project/experiments/verify_toxic_preparation.py,added,3976,Boqing Xin,"""""""Verify source-to-pool identity, labels, controlled prevalence and text separation."""""""
+research/boqing/group_project/experiments/visualization-revision.md,added,1736,Boqing Xin,User requested continuous performance rather than a binary pass/fail view.
+research/boqing/group_project/experiments/workplan-paper-draft.md,added,6952,Boqing Xin,We study the end-to-end cost of rare semantic filtering under two operational goals: human-reference precision
+research/boqing/group_project/experiments/workplan-results.md,added,19637,Boqing Xin,"这轮新做的 150,000 行 film 表提供了一个直接的对照。按同一套 token 单价，让 DeepSeek 每行都看，API 费用是 **¥18.34**，human Precision / Recall 为 *"
+research/boqing/group_project/experiments/workplan/B1.md,added,3110,Boqing Xin,"Boqing's round-one jobs produced 221,988 distinct DeepSeek response IDs with metered usage. Their receipt-time"
+research/boqing/group_project/experiments/workplan/J4c-local.md,added,2445,Boqing Xin,Kai's handoff identifies four errors in the original J4 report. His tables and source code are absent locally.
+research/boqing/group_project/experiments/workplan/analysis.py,added,12373,Boqing Xin,"""""""Held-out Chung-style checks, toxicity vote strata, and paid-pass reconciliation."""""""
+research/boqing/group_project/experiments/workplan/controlled.py,added,6305,Boqing Xin,"""""""Controlled H1--H3 study. Gold defines the benchmark; only Oracle.buy reveals labels."""""""
+research/boqing/group_project/experiments/workplan/coverage.py,added,2329,Boqing Xin,"""""""Simulate without-replacement audits at the decision boundary after fixing the proxy."""""""
+research/boqing/group_project/experiments/workplan/datasets.py,added,6157,Boqing Xin,"""""""Predicate definitions, immutable table identities, and cached-oracle inputs."""""""
+research/boqing/group_project/experiments/workplan/diagnostics.py,added,3855,Boqing Xin,"""""""J4c analogues, held-out LR, risk bounds and evidence that the four fixes matter."""""""
+research/boqing/group_project/experiments/workplan/finish.py,added,1834,Boqing Xin,"""""""Finish the no-network replays and reports as soon as each live-label table is complete."""""""
+research/boqing/group_project/experiments/workplan/holdout.py,added,2760,Boqing Xin,"""""""Measure standalone LR on 56k official test rows, disjoint from training and task design."""""""
+research/boqing/group_project/experiments/workplan/label.py,added,9528,Boqing Xin,"""""""Paid cache filling only. Replay programs have no network or credential access."""""""
+research/boqing/group_project/experiments/workplan/lean_ablation.py,added,2747,Boqing Xin,"""""""Factor the S6 audit change into the bound and the sequence of sample sizes."""""""
+research/boqing/group_project/experiments/workplan/ledger.py,added,4581,Boqing Xin,"""""""Reconcile locally retained round-one receipts, counting each response ID once."""""""
+research/boqing/group_project/experiments/workplan/policies.py,added,7940,Boqing Xin,"""""""Offline policies. A policy can access a label only by buying its row."""""""
+research/boqing/group_project/experiments/workplan/prepare.py,added,6951,Boqing Xin,"""""""Freeze public inputs and embed the full source splits using the round-one encoder."""""""
+research/boqing/group_project/experiments/workplan/replay.py,added,6496,Boqing Xin,"""""""Run, account and evaluate fixed policies. Human references enter only this evaluator."""""""
+research/boqing/group_project/experiments/workplan/report.py,added,31809,Boqing Xin,"""""""Publish the local narrative only after J5, paired replays and evidence checks have finished."""""""
+research/boqing/group_project/experiments/workplan/reprice.py,added,1546,Boqing Xin,"""""""Complete per-strategy token accounting from the cached answers, without network access."""""""
+research/boqing/group_project/experiments/workplan/scale_routing.py,added,1183,Boqing Xin,"""""""Same H3 tables, paired S6 and TAR costs to compare the certificate construction."""""""
+research/boqing/group_project/experiments/workplan/stress.py,added,2125,Boqing Xin,"""""""Replay fixed 100k/40k rarity tables cut from the same frozen full-scan pool."""""""
+research/boqing/group_project/experiments/workplan/summarize.py,added,16069,Boqing Xin,"""""""Cost frontiers and diagnostic summaries on frozen tables; no new labeling."""""""
+research/boqing/group_project/experiments/workplan/test_policies.py,added,6533,Boqing Xin,"""""""Contract and reference checks for the replay and the two finite-population certificates."""""""
+research/boqing/group_project/experiments/workplan/token_costs.py,added,3936,Boqing Xin,"""""""Reprice measured DeepSeek tokens while preserving their cache status and billed fees."""""""
+research/boqing/group_project/experiments/workplan/toxic_routing.py,added,12052,Boqing Xin,"""""""Develop and confirm Toxic routing gates using the frozen J5 oracle cache."""""""
+research/boqing/group_project/experiments/workplan/toxic_routing_check.py,added,10907,Boqing Xin,"""""""Check the frozen Toxic runs against row-level masks, reference labels and API receipts."""""""
+research/boqing/group_project/experiments/workplan/verify.py,added,10587,Boqing Xin,"""""""Check table coverage, paired comparisons, cost identities, sources and reference blindness."""""""
+research/boqing/group_project/experiments/write_transfer_overview.py,added,9008,Boqing Xin,"""""""Build the concise cross-dataset status from verified experiment artifacts."""""""
+research/boqing/group_project/full-scan-cost-estimate.md,added,22350,Boqing Xin,"最新实际结果（2026-12-09）：[plant /Toxic跨dataset实验](cross-dataset-results.md)新增100,330条unique query records的真实labels。P"
+research/boqing/group_project/payoff-pilot-plan.md,added,38222,Boqing Xin,2026-12-09最新执行状态：新增plant4组与Toxic Conversations6组的真实Full scan /Random /NN比较已完成并核验，见[跨dataset结果](cross-dataset-r
+research/boqing/group_project/project-materials/team/DECISIONS.md,added,11649,Boqing Xin,These identifiers describe Boqing's branch of the study. The original team plan and Kai's account of his runs 
+research/boqing/group_project/project-materials/team/kai-experiment-review.md,added,8780,Boqing Xin,核对版本为 2026-12-10 读取的私有仓库 main，commit `a147b17`。Jev baseline、四个 filters 的 DeepSeek full scan 和 Jev → DeepSeek 的
+research/boqing/group_project/project-materials/team/team-handoff.md,added,17922,Boqing Xin,"Dec 6, 2026 · @Kai"
+research/boqing/group_project/project-materials/team/work-plan.md,added,9457,Boqing Xin,"Dec 9, 2026 · @Kai"
+research/boqing/group_project/project-sync.md,added,67345,Boqing Xin,[项目研究总览 · 核心问题、实验设计、跨任务结果和 break-even](research-summary.md)
+research/boqing/group_project/rare-positive-ab-plan.md,added,4049,Boqing Xin,日期：2026-12-08。状态：本轮evaluation前固定protocol，已有1% /0.1% outcomes已知。这是controlled development extension，不是新的independ
+research/boqing/group_project/research-summary.md,added,14468,Boqing Xin,**给一张表和一个自然语言条件，例如“找出描述电影的记录”，我们想知道，在满足指定质量要求的前提下，怎样执行这次查询最便宜。** 每条都问 DeepSeek 有一个已知的成本。训练一个便宜的小模型可以跳过很多行，但选训练
+research/boqing/group_project/training-budget-ab-plan.md,added,4190,Boqing Xin,"日期：2026-12-08。以下protocol在2,000-budget结果之前固定。1,000-budget outcomes已经看过；本轮是controlled development A/B，不是independ"
+research/boqing/group_project/training-budget-grid-plan.md,added,5004,Boqing Xin,日期：2026-12-09。本轮grid在新增budgets的outcomes之前固定；1000 /2000 outcomes已经看过。这是controlled development extension，不能声称ind
+research/boqing/group_project/windows-qwen-handoff/HANDOFF.md,added,15590,Boqing Xin,"最新结果：[LR /stage /cost diagnostic report](../experiments/lr-stage-diagnostics-report.md)已完成。复查当前2,860个model att"
+research/kai/README.md,added,2328,Boqing Xin,"The archive provided by Kai contains G1, J1–J6 and R1. All eight report texts match the versions already in th"
