@@ -61,3 +61,7 @@ The unit suite is self-contained and needs no archives. The reproducibility reru
 3. Kai and Boqing review the report; a stage is merged only after the other person has read it and the tests pass.
 
 `LOG.md`, `DECISIONS.md` and `reports/cost_ledger.csv` are append-only. See `CONTRIBUTING.md` for branch names, PR rules and the paid-call protocol.
+
+## Research reports, figures and tables
+
+[Team research collection and downloads](research/README.md) · [Boqing's study and main results](reports/B1.md) · [Kai's figures and J6 verification](research/kai/README.md)
