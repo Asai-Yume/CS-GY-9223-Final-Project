@@ -40,3 +40,7 @@ These archives are not inputs to the unit tests; they are the paper's generated 
 | `processed-data.zip` | 131004132 | `d27f45d9e6a042c8f9f1808fc0f1148a0c4f272516648daea6827380280bf2e0` | normalized toxic, jigsaw, dbpedia and dbpedia_all parquet |
 | `results.zip` | 6131303 | `fdb35c0ebf47ba75c0a3342346ca57794fca085e8abd105a049a43a656df681b` | ignored CSV/JSON/parquet result tables under `reports/` |
 | `figures.zip` | 1751702 | `a8a7a7da220b5576b7760a278f1598fe8715f80b6ec3ebe63c3de66b55568297` | PDF/PNG figures under `reports/figures/` |
+
+## Project 6 research publication
+
+The [research release](https://github.com/Asai-Yume/CS-GY-9223-Final-Project/releases/tag/boqing-research-2026-12-11) includes [Boqing's research](reports/B1.md) and [Kai's supplied reports](research/kai/README.md). The [complete collection](https://github.com/Asai-Yume/CS-GY-9223-Final-Project/releases/download/boqing-research-2026-12-11/project6-research-results.zip) is 45,133,038 bytes. Its SHA-256 is 03d0bacc035937c3f4e5d6172ee5a6f27902b7419cb47e3b3c37cb014f9e26ef. The [file index](https://github.com/Asai-Yume/CS-GY-9223-Final-Project/releases/download/boqing-research-2026-12-11/file-index.csv) identifies every study file by owner, path, type, CSV row count, bytes and checksum. [Asset checksums](https://github.com/Asai-Yume/CS-GY-9223-Final-Project/releases/download/boqing-research-2026-12-11/SHA256SUMS.txt) accompany the downloads.

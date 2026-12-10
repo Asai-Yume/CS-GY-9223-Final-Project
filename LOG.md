@@ -239,3 +239,7 @@ $0.042 per 1M input tokens (Jev output tokens are free).
 - J5 spend: **$0.1838** off-peak (**$0.3675** peak-equivalent), under the
   $0.50 pilot cap; cumulative J1–J5 **$21.6723** at the list price. Boqing's
   reported ¥18.0417 is a separate, not-yet-ledgered line.
+
+## 2026-12-11 · Research publication
+
+- Boqing assembled the [team research collection](research/README.md) and verified Kai's supplied outputs. The publication used zero new model API calls. The stage report and file index link the figures and aggregate tables to their source studies.
