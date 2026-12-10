@@ -14,6 +14,21 @@ from .j6 import run_s2s3, run_s4
 from .tables import make_table
 
 
+def rho_from_counts(tp: int, fp: int) -> float:
+    """Labeler false yeses / true yeses, both judged against gold."""
+    return float(fp) / float(tp) if tp else float("nan")
+
+
+def rho_bin(rho: float) -> str:
+    if np.isnan(rho):
+        return "unknown"
+    if rho < 1:
+        return "rho<1"
+    if rho < 9:
+        return "1<=rho<9"
+    return "rho>=9"
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=None)
@@ -56,7 +71,7 @@ def main(argv=None) -> int:
             jy = noul[cell.filter_id].reindex(frame.row_id.astype(str)).to_numpy()
             if np.isnan(jy).any():
                 raise RuntimeError("missing Jev label")
-            jy = jy.astype(np.int8)
+            jy = (jy >= 0.5).astype(np.int8)
             gold_col = {"dbpedia.film": "gold_film", "dbpedia.organism": "gold_organism",
                         "jigsaw.threat": "gold_threat", "toxic.toxic": "gold_toxic"}.get(
                 cell.filter_id, "gold_" + cell.filter_id.split(".")[-1])

@@ -80,6 +80,11 @@ def predicate_texts() -> dict[str, str]:
     return out
 
 
+def effective_concurrency(total: int, workers: int = 1) -> int:
+    """Split one total in-flight limit across workers; default total is 32."""
+    return max(1, int(total) // max(1, int(workers)))
+
+
 def estimate_input_tokens(text: str, predicate_text: str, template: str = USER_TEMPLATE) -> int:
     enc = _token_encoder()
     return len(enc.encode(str(text))) + len(enc.encode(f"{SYSTEM}\n{template.format(predicate_text=predicate_text, text='')}"))
@@ -331,6 +336,7 @@ async def run_jobs(
     chunk_size: int = 5000,
     max_retries: int = 5,
     max_usd: float | None = None,
+    workers: int = 1,
 ) -> dict:
     import aiohttp
 
@@ -344,7 +350,8 @@ async def run_jobs(
                 "wall_clock_s": 0.0, "calls_per_s": 0.0, "concurrency": concurrency,
                 "spent_peak_usd": 0.0, "budget_stopped": False}
     log.info("%d job rows: %d cached, %d to call", len(jobs), n_cached, len(pending))
-    sem = asyncio.Semaphore(concurrency)
+    per_worker = effective_concurrency(concurrency, workers)
+    sem = asyncio.Semaphore(per_worker)
     budget = _Budget(max_usd) if max_usd is not None else None
     timeout = aiohttp.ClientTimeout(total=180)
     records: list[dict] = []
@@ -418,6 +425,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--call-log", default=None)
     parser.add_argument("--max-retries", type=int, default=5)
     parser.add_argument("--max-usd", type=float, default=25.0)
+    parser.add_argument("--workers", type=int, default=1,
+                        help="split the total in-flight limit across this many workers")
     parser.add_argument("--prompt-version", choices=["v1", "B"], default="v1")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
@@ -447,7 +456,7 @@ def main(argv: list[str] | None = None) -> int:
         cache_path=args.cache or LABEL_CACHE / "deepseek.parquet",
         call_log_path=args.call_log or LABEL_CACHE / "deepseek_calls.jsonl",
         flush_every=args.flush_every, max_retries=args.max_retries,
-        chunk_size=args.chunk_size, max_usd=args.max_usd,
+        chunk_size=args.chunk_size, max_usd=args.max_usd, workers=args.workers,
     ))
     stats.update({"started_utc": datetime.now(timezone.utc).isoformat(),
                   "run": args.run, "model": MODEL,

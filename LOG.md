@@ -243,3 +243,12 @@ $0.042 per 1M input tokens (Jev output tokens are free).
 ## 2026-12-11 · Research publication
 
 - Boqing assembled the [team research collection](research/README.md) and verified Kai's supplied outputs. The publication used zero new model API calls. The stage report and file index link the figures and aggregate tables to their source studies.
+
+## 2026-12-10 (J7)
+
+- Preflight on `kai/j7`: tracked tree clean after R2/J7 scaffolding; `AGENTS.md` holds the $55 cap.
+- Jev coverage check: 45 J3/J4 cells × 5 table seeds × all 10 filters, no missing row.
+- Timed one cell (154.3 s); projected 1.93 h, kept S4 5×4. Full replay **5,883 s**, **48,683 raw runs / 46,800 after one-class S3 de-duplication**; no paid calls.
+- Wrote J7 CSVs, `j7_oracle_noise_s3/s4` figures and the shared `j7-results.zip`; no API spend.
+- Full tests: **46 passed**; artifacts verify: **22 OK**.
+- J7 spend: **$0.0000**; cumulative unchanged at **$42.3919**, $12.6081 under the $55 cap.

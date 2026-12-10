@@ -44,3 +44,9 @@ These archives are not inputs to the unit tests; they are the paper's generated 
 ## Project 6 research publication
 
 The [research release](https://github.com/Asai-Yume/CS-GY-9223-Final-Project/releases/tag/boqing-research-2026-12-11) includes [Boqing's research](reports/B1.md) and [Kai's supplied reports](research/kai/README.md). The [complete collection](https://github.com/Asai-Yume/CS-GY-9223-Final-Project/releases/download/boqing-research-2026-12-11/project6-research-results.zip) is 45,133,038 bytes. Its SHA-256 is 03d0bacc035937c3f4e5d6172ee5a6f27902b7419cb47e3b3c37cb014f9e26ef. The [file index](https://github.com/Asai-Yume/CS-GY-9223-Final-Project/releases/download/boqing-research-2026-12-11/file-index.csv) identifies every study file by owner, path, type, CSV row count, bytes and checksum. [Asset checksums](https://github.com/Asai-Yume/CS-GY-9223-Final-Project/releases/download/boqing-research-2026-12-11/SHA256SUMS.txt) accompany the downloads.
+
+## J7 replay results
+
+| archive | bytes | SHA-256 | what it holds |
+|---|---:|---|---|
+| `j7-results.zip` | 298754 | `59e8f3b33cc8f0639cac1683c48f39f964607323157fc59f5df8c85a525996d8` | J7 CSVs (`j7_replay_cells`, `j7_noise`, `j7_cert_bins`, `j7_cert_split`, `j7_spearman`, `j7_crossings`, `j7_head_to_head`, `j7_mechanism`, `j7_chung`, `j7_numbers`) and the four `j7_oracle_noise_*` files |
