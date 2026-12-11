@@ -18,6 +18,8 @@
 \newcommand{\lead}[1]{\textbf{#1.}\enspace}
 \newcommand{\fig}[2]{\includegraphics[width=#1\linewidth]{figures/#2.pdf}}
 \newcommand{\pr}{P/R}
+\definecolor{ResourceBlue}{HTML}{18558D}
+\newcommand{\resourcelink}[2]{\href{#1}{\textcolor{ResourceBlue}{\underline{#2}}}}
 \makeatletter
 \newcommand{\tablerows}[1]{\@@input #1 }
 \makeatother
@@ -190,7 +192,11 @@ A learned filter pays off for a rare predicate only when three conditions hold t
 Both authors wrote the proposal and report.
 
 \section{Reproducibility}
-The \href{https://github.com/Asai-Yume/CS-GY-9223-Final-Project}{GitHub repository} hosts the manuscript, code, stage reports and 75 paired size runs. The \href{https://github.com/Asai-Yume/CS-GY-9223-Final-Project/blob/main/report/REPRODUCE.md}{reproduction guide} maps every figure and table to its inputs and commands, including the \href{https://github.com/Asai-Yume/CS-GY-9223-Final-Project/releases/tag/boqing-research-2026-12-11}{experimental results release}~\cite{artifact}. Row-level replay additionally requires the team's frozen inputs, embeddings and oracle caches. \texttt{ARTIFACTS.md} lists the certification archives and checksum verifier.
+The \resourcelink{https://github.com/Asai-Yume/CS-GY-9223-Final-Project}{GitHub repository} hosts the manuscript, code, stage reports and results for the 75 paired table-size runs.
+The \resourcelink{https://github.com/Asai-Yume/CS-GY-9223-Final-Project/blob/main/report/REPRODUCE.md}{reproduction guide} maps each figure and table to its inputs and commands and links to the \resourcelink{https://github.com/Asai-Yume/CS-GY-9223-Final-Project/releases/tag/boqing-research-2026-12-11}{experimental results release}~\cite{artifact}.
+
+The \resourcelink{https://drive.google.com/drive/folders/1tMFhyqiP_0nZu6wnHdYNojFjnw4fJwjP?usp=sharing}{Google Drive folder} holds the certification study's frozen inputs, embeddings and oracle caches for row-level replay.
+The \resourcelink{https://github.com/Asai-Yume/CS-GY-9223-Final-Project/blob/main/ARTIFACTS.md}{artifact manifest} lists the archives and explains how to verify their checksums.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}

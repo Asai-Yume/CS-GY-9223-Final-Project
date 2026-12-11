@@ -4,7 +4,7 @@
 
 Kai Kang and Boqing Xin · NYU Tandon School of Engineering · CS-GY 9223 Data Engineering, Fall 2026
 
-[Read the paper (PDF)](report/project-6-report.pdf) · [Download the Overleaf source](https://github.com/Asai-Yume/CS-GY-9223-Final-Project/releases/download/project-6-report-v4/project-6-overleaf-v4.zip) · [Reproduce the figures and tables](report/REPRODUCE.md)
+[Read the paper (PDF)](report/project-6-report.pdf) · [Download the Overleaf source](https://github.com/Asai-Yume/CS-GY-9223-Final-Project/releases/download/project-6-report-v4.1/project-6-overleaf-v4.1.zip) · [Reproduce the figures and tables](report/REPRODUCE.md)
 
 A semantic filter asks a question about each record, such as “Is this entry about a film?” A full scan sends every row to a large language model (LLM). An alternative trains a small classifier (a *proxy*) on a labeled sample, verifies likely matches, and audits some of the rows it would skip. **When does that cost less at the required precision and recall?**
 

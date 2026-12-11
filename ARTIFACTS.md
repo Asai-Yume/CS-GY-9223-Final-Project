@@ -53,4 +53,4 @@ The [research release](https://github.com/Asai-Yume/CS-GY-9223-Final-Project/rel
 
 ## Merged report and matched table-size results
 
-The manuscript directory includes the new run-level and summary CSVs for the 0.1% DBpedia film size comparison and the inputs for all paper figures and tables. The report release contains the PDF and editable LaTeX source. Individual rows, oracle responses and embeddings are kept in the team caches. [Report and source](https://github.com/Asai-Yume/CS-GY-9223-Final-Project/releases/tag/project-6-report-v4) · [Experiment record](reports/B2.md) · [Reproduction guide](report/REPRODUCE.md)
+The manuscript directory includes the new run-level and summary CSVs for the 0.1% DBpedia film size comparison and the inputs for all paper figures and tables. The report release contains the PDF and editable LaTeX source. Individual rows, oracle responses and embeddings are kept in the team caches. [Report and source](https://github.com/Asai-Yume/CS-GY-9223-Final-Project/releases/tag/project-6-report-v4.1) · [Experiment record](reports/B2.md) · [Reproduction guide](report/REPRODUCE.md)
