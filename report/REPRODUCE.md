@@ -2,6 +2,8 @@
 
 Run the paper commands from the directory containing `main.tex`. The Overleaf source ZIP includes every figure and table body. Use XeLaTeX with BibTeX in Overleaf, or run `tectonic main.tex` locally. A configured TeX installation can compile the supplied assets offline.
 
+**Data and caches:** download `cache.zip`, `reports.zip` and `processed-data.zip` from the [shared Google Drive folder](https://drive.google.com/drive/folders/REPLACE-WITH-FOLDER-ID), unzip them at the repository root, then run `python scripts/verify_artifacts.py` (it should report 22 OK).
+
 ## Rebuild from experimental results
 
 The cost-study figures use the aggregate CSVs in `data/`. The new film table uses 75 run-level pairs and Python's standard library. Its checker recomputes both arms' costs from their three token counts, checks confusion counts and verifies the stage accounting and quality decisions.
