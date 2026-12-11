@@ -61,6 +61,7 @@ def _record(cell, table_seed, run_seed, method, n, budget, K, ds_y, gold_y,
             jev_calls=0, ds_calls=None, one_class=False):
     ds = score_mask(mask, ds_y)
     gd = score_mask(mask, gold_y)
+    out_yes = np.asarray(mask, dtype=bool) & (np.asarray(ds_y) == 1)
     if ds_calls is None:
         ds_calls = int(labels_training + labels_audit + labels_fallback)
     return {
@@ -76,6 +77,9 @@ def _record(cell, table_seed, run_seed, method, n, budget, K, ds_y, gold_y,
         "macro_f1_ds": ds["macro_f1"],
         "recall_gold": gd["recall"], "precision_gold": gd["precision"], "f1_gold": gd["f1"],
         "macro_f1_gold": gd["macro_f1"],
+        "output_rows": int(np.asarray(mask, dtype=bool).sum()),
+        "output_labeler_yes": int(out_yes.sum()),
+        "output_labeler_yes_gold_neg": int((out_yes & (np.asarray(gold_y) == 0)).sum()),
         "gold_below_90": bool(accepted and gd["recall"] < 0.90),
     }
 

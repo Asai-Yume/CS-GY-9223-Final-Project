@@ -1,7 +1,7 @@
 import numpy as np
 import pandas as pd
 
-from needle.fill_llm import dry_run_estimate, normalize_jobs, parse_reply, pending_jobs
+from needle.fill_llm import dry_run_estimate, effective_concurrency, normalize_jobs, parse_reply, pending_jobs
 
 
 def test_parse_reply_yes_no_unparseable():
@@ -21,6 +21,13 @@ def test_dry_run_arithmetic():
     assert e["usd"] == 0.30 + 0.12
     assert e["wall_clock_s"] == 50.0
     assert e["tokens_per_row"] == 1000.0
+
+
+def test_concurrency_is_total_across_workers():
+    assert effective_concurrency(32, 1) == 32
+    assert effective_concurrency(32, 4) == 8
+    assert effective_concurrency(32, 40) == 1
+    assert 4 * effective_concurrency(32, 4) == 32
 
 
 def test_second_run_makes_zero_calls():
