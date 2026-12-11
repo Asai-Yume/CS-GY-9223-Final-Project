@@ -20,6 +20,9 @@ models/
 *.bin
 *.safetensors
 
+# Writeups and reports
+docs/
+
 # Results and figures — only the append-only cost ledger is tracked.
 *.csv
 !reports/cost_ledger.csv
