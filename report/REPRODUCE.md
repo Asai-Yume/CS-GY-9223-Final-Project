@@ -2,7 +2,7 @@
 
 Run the paper commands from the directory containing `main.tex`. The Overleaf source ZIP includes every figure and table body. Use XeLaTeX with BibTeX in Overleaf, or run `tectonic main.tex` locally. A configured TeX installation can compile the supplied assets offline.
 
-**Data and caches:** download `cache.zip`, `reports.zip` and `processed-data.zip` from the [shared Google Drive folder](https://drive.google.com/drive/folders/REPLACE-WITH-FOLDER-ID), unzip them at the repository root, then run `python scripts/verify_artifacts.py` (it should report 22 OK).
+**Data and caches:** download `cache.zip`, `reports.zip` and `processed-data.zip` from the [shared Google Drive folder](https://drive.google.com/drive/folders/1tMFhyqiP_0nZu6wnHdYNojFjnw4fJwjP?usp=sharing), unzip them at the repository root, then run `python scripts/verify_artifacts.py` (it should report 22 OK).
 
 ## Rebuild from experimental results
 
