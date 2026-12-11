@@ -1,0 +1,32 @@
+% Certification study, part 2: an LLM as the oracle. Sources: stage reports
+% J1, J2, J6 and J7 (Jev as the oracle) in the repository.
+\subsection{What can a certificate against an LLM promise?}\label{sec:llm-oracle}
+Why does only film qualify? A policy that trusts an oracle inherits its errors, and one ratio governs them: $\rho$, the oracle's false yeses per true match among the rows it is asked about. Rows the oracle confirms have reference precision $1/(1+\rho)$, so 90\% precision needs $\rho\leq1/9$. A recall certificate allows missing 10\% of the oracle's yeses, which is $0.1(1+\rho)$ of the true matches it found: 20\% at $\rho=1$ and all of them at $\rho=9$. For a labeler with rates TPR and FPR, $\rho=\mathrm{FPR}(1-p)/(\mathrm{TPR}\,p)$, which passes 1 at the crossover prevalence $p^*=\mathrm{FPR}/(\mathrm{TPR}+\mathrm{FPR})$ (Table~\ref{tab:labeler-quality}). DeepSeek's precision is 83\% on film and 12--61\% on the other three filters, so film is the only workload whose oracle comes near the precision target. Routing can beat the scan's precision by not asking about rows the proxy rejects, as on film (93.1\% against 89.4\% with the cost study's answers), but it cannot certify more than the oracle's answers support.
+
+\begin{figure}[t]\centering
+\fig{1}{oracle-noise}
+\caption{Recall certificates computed against a labeler, scored against the reference. Each point is one setting and labeler with at least 10 certified U+C runs, audit sizes pooled. The horizontal axis is the labeler's false yeses per true match in that setting's tables ($\rho$, mean of five draws); the vertical axis is the share of certified runs below 90\% reference recall. Dashed lines mark $\rho=1$ and $\rho=9$.}
+\label{fig:oracle-noise}
+\Description{Settings where the labeler gives fewer false yeses than true matches all sit at zero. Misses appear as the ratio grows and are largest beyond nine false yeses per true match.}
+\end{figure}
+
+To test the recall side, the certification study replayed every policy with Jev as the oracle on all 45 settings and with DeepSeek on its 17, and scored each output against both. Certificates stayed valid for the labels they saw: no run certified against Jev fell below 90\% recall against Jev. Against the reference, misses followed $\rho$ (Figure~\ref{fig:oracle-noise}). Where the labeler's false yeses were fewer than its true matches, none of 5,046 U+C runs certified against either labeler missed 90\% reference recall, and neither did any of 390 D+C runs. With $1\leq\rho<9$, 4.2\% of Jev's certified U+C runs missed and none of DeepSeek's. With $\rho\geq9$, 35\% missed with either labeler (34.9\% with DeepSeek, 35.2\% with Jev).
+
+The kind of false yes matters as much as the count. When false yeses form a coherent wrong concept, the proxy learns it and the certificate passes it. Both labelers count people as organisms; certified U+C outputs against Jev recalled 60\% of true organisms on average, and 84\% of their Jev-confirmed rows were reference negatives. When false yeses are diffuse, as on Toxic and Jigsaw, certified outputs keep 96--100\% of reference matches, more than the labeler itself finds on Toxic, while 85--95\% of the rows the labeler confirmed in them are reference negatives. D+C's certified runs missed in 45--63\% of cases once $\rho\geq1$, and in 74--99\% where the labeler itself misses more than 10\% of matches, consistent with outputs made mostly of rows the labeler confirmed. A proxy also inherits its teacher's quality: trained on DeepSeek's answers, the gate's Toxic proxies reach macro F1 0.546, DeepSeek's own score on that table, and trained on Jev's, 0.576, Jev's own, against 0.740 with reference labels. The Jev cascade, with DeepSeek verifying Jev's yeses, kept 90--98\% of reference matches (76.2\% on natural Toxic) at reference precision 0.16--0.76.
+
+The two studies' DeepSeek answers come from the same model and settings but different prompts (Appendix~\ref{sec:prompts}), and their separately assembled pools yield full-scan precision differences of 4--13 points (Tables~\ref{tab:natural} and~\ref{tab:labeler-quality}): film 82.6\% against 89.4\%, organism 60.6\% against 48.1\%, threat 12.3\% against 5.8\%, and Toxic 18.0\% against 14.0\%. This comparison combines differences in wording and row selection. Section~\ref{sec:toxic} and the paired prompt experiment below examine Toxic separately.
+
+\begin{table}[t]
+\caption{Labelers against the reference on the certification study's pools: precision at natural prevalence; $\rho$, false yeses per true match on the 0.1\% tables (mean of five draws); and the crossover prevalence $p^*$ it implies, below which false yeses outnumber true matches. DS is DeepSeek.}
+\label{tab:labeler-quality}\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Precision (\%)} & \multicolumn{2}{c}{$\rho$ at 0.1\%} & \multicolumn{2}{c}{$p^*$ (\%)}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Filter & DS & Jev & DS & Jev & DS & Jev\\
+\midrule
+\tablerows{tables/labeler-quality.tex}
+\bottomrule
+\end{tabular}
+\end{table}

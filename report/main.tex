@@ -1,0 +1,201 @@
+% Course manuscript adapted from the supplied ACM sigconf.tex proceedings sample.
+\documentclass[sigconf,nonacm]{acmart}
+\usepackage{tabularx,stfloats}
+% Keep related results together while retaining the SIGCONF type and text area.
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 1pt}
+\setlength{\floatsep}{8pt plus 1pt minus 1pt}
+\setlength{\dblfloatsep}{8pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1.5em}
+\setcopyright{none}
+\settopmatter{printfolios=true}
+\acmConference[CS-GY 9223]{CS-GY 9223 Data Engineering Final Project}{December 2026}{Brooklyn, NY, USA}
+\acmYear{2026}
+\acmDOI{}
+\acmISBN{}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\lead}[1]{\textbf{#1.}\enspace}
+\newcommand{\fig}[2]{\includegraphics[width=#1\linewidth]{figures/#2.pdf}}
+\newcommand{\pr}{P/R}
+\makeatletter
+\newcommand{\tablerows}[1]{\@@input #1 }
+\makeatother
+
+\begin{document}
+\title[When Do Proxy Models Pay Off?]{When Do Proxy Models Pay Off?}
+\subtitle{Cost and Quality of Rare-Event Semantic Filtering}
+\titlenote{CS-GY 9223 Data Engineering final project report, December 2026.}
+\author{Kai Kang}
+\affiliation{%
+  \institution{NYU Tandon School of Engineering}
+  \city{Brooklyn}
+  \state{NY}
+  \country{USA}}
+\email{ck4193@nyu.edu}
+\author{Boqing Xin}
+\affiliation{%
+  \institution{NYU Tandon School of Engineering}
+  \city{Brooklyn}
+  \state{NY}
+  \country{USA}}
+\email{bx2229@nyu.edu}
+\renewcommand{\shortauthors}{Kang and Xin}
+
+\begin{abstract}
+A semantic filter can ask a large language model (LLM) about every row, or pay up front to learn a cheaper proxy. We ask when the calls it avoids cover the cost of finding training examples, verifying uncertain rows and proving what it skips. We vary prevalence and positive subtypes in a controlled benchmark, replay filtering strategies against cached DeepSeek and Jev answers, and score every policy against human reference labels. At 0.1\% prevalence, targeted sampling raises mean held-out proxy recall from 0.3\% to 13.6\% at 1,000 labels, yet neither sampler reaches 90\% held-out recall in any paired run. The accuracy gate of prior proxy systems accepts 99.6--100\% of proxies that miss 90\% recall. A stratified recall certificate accepts none of them, but a uniform zero-hit audit scales approximately as $27/K$ of the table in the large-table regime, and our measured audit budgets reached two to 18 times that benchmark. On a 150,000-row film query, nearest-neighbor sampling with audited routing reduces total cost from CNY 18.34 to 3.80 at 93.1\% human-reference precision and 99.2\% recall. Of four main workloads, only film admits a tested policy that reaches 90\% on both metrics in every run. An LLM oracle caps what a policy can certify: across two labelers, no recall certificate computed against a labeler's answers missed 90\% reference recall where its false yeses were fewer than its true matches, but 35\% missed where they outnumbered true matches ninefold. The economic choice depends on the required quality, the reference labeler and how many matches a table holds.
+\end{abstract}
+\begin{CCSXML}
+<ccs2012>
+  <concept>
+    <concept_id>10002951.10002952.10003190.10003192.10003210</concept_id>
+    <concept_desc>Information systems~Query optimization</concept_desc>
+    <concept_significance>500</concept_significance>
+  </concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Information systems~Query optimization}
+\keywords{semantic filtering, rare positives, proxy models, technology-assisted review}
+\maketitle
+\raggedbottom
+\hypersetup{pdftitle={When Do Proxy Models Pay Off? Cost and Quality of Rare-Event Semantic Filtering}}
+
+\section{Introduction}
+A database operator evaluating \emph{the primary entity is a film} must decide which rows to return. At 0.1\% prevalence, a uniform sample of 1,000 rows has roughly a 37\% chance of containing no match under independent draws. A classifier that rejects nearly everything can still score highly on overall accuracy. Even when it locates most matches, paying to establish how many it missed can erase the saving.
+
+\textit{For a new predicate, when does a learned filter cost less than a full LLM scan or a review-based search at a specified human-reference precision and recall?} We study this decision from the first training label to the final audit. A controlled DBpedia benchmark varies how often matches occur and how similar they are to one another. A second set of experiments replays decisions against recorded model answers, so we can price the calls each strategy would make and check which records it would actually return.
+
+We study the question from two sides that share workloads, the oracle--reference split and replay. A \emph{cost study} prices complete policies, including sampling, routing, review and audit, from the token receipts of a real LLM. A \emph{certification study} asks how a policy can know that it has missed few matches, and what that knowledge costs. It replays the accuracy gate of Chung et al.~\cite{chung}, a stratified recall certificate and query-score discovery on ten filters with 100 runs per setting, using human labels and two LLM labelers as oracles. Together the studies support four findings.
+\begin{enumerate}
+\item \textbf{Finding matches is cheap; generalizing from them is not.} Targeted sampling finds far more positives per label than uniform sampling, yet at 0.1\% prevalence the proxy it trains never reaches 90\% held-out recall (H2).
+\item \textbf{Accuracy gates fail silently, and certificates are costly.} A gate on training accuracy accepts nearly every proxy that misses 90\% recall. For a uniform zero-hit audit, the large-table approximation is $27/K$ of a table with $K$ matches (H3).
+\item \textbf{Proxies pay off for crisp predicates in tables with many matches.} No tested proxy saves labels below 1\% prevalence in the controlled benchmark, and under the absolute rule only film qualifies among the paid workloads.
+\item \textbf{The oracle caps certified quality.} Certificates computed against a labeler transfer to the reference while its false yeses are fewer than its true matches. Beyond that they can certify a wrong concept, and proxies trained on its answers inherit its errors.
+\end{enumerate}
+
+\section{Problem Formulation}
+\label{sec:problem}
+For each row of a table, a semantic predicate asks a yes/no question. A policy chooses a set of rows to return. An \emph{oracle} supplies the answer the policy can pay to see. A separate \emph{reference} supplies the dataset label used for evaluation. Prevalence is the fraction of reference positives in the table. Precision is the fraction of returned rows that are reference positives. Recall is the fraction of all reference positives returned.
+
+We seek the lowest mean cost among policies that meet a quality requirement in every paired run. The \emph{absolute} rule requires at least 90\% precision and 90\% recall against the reference. A full scan may itself miss these targets. The \emph{full-relative} rule allows each metric to fall at most one percentage point below that of the full scan on the same rows. A policy pays off if it passes the applicable rule and costs less than the scan. If every policy misses the absolute target, that workload has no qualifying policy under that rule.
+
+Three hypotheses guide the comparisons. \textbf{H1} asks whether the number of labeled positives and their embedding neighborhoods predict proxy failure. \textbf{H2} asks whether targeting likely positives reaches a given recall with fewer training labels. \textbf{H3} asks when the labels needed to certify recall exceed the training budget and change the least expensive strategy.
+
+\lead{Certifying recall} A policy that skips rows must decide whether to trust its output. A \emph{certificate} accepts only if a one-sided $(1-\delta)$ lower confidence bound on recall, computed from oracle labels, reaches a target $R^*$; otherwise the policy buys the oracle's answer for every remaining row. We use $R^*=0.9$ and $\delta=0.05$. We judge the decision on the \emph{would-be output}, the rows the policy would return if it accepted. A \emph{false accept} trusts an output whose recall is below $R^*$, and a \emph{false reject} distrusts one that meets it. Proving recall has a floor that depends only on how many matches the table holds.
+
+\begin{proposition}\label{prop:audit-floor}
+Suppose an output contains $K$ confirmed matches, $M$ rows remain unchecked and $p=K/N$. Set $u=\lfloor K(1/R^*-1)\rfloor+1$, the smallest number of additional matches that would violate target recall $R^*$. If $u\leq M$, a single uniform audit without replacement that observes zero matches must make $\binom{M-u}{a}/\binom{M}{a}\leq\delta$ to rule out $u$ misses at confidence $1-\delta$. If $u>M$, the target already follows from the counts.
+\end{proposition}
+\begin{proof}[Sketch]
+Among alternatives with at least $u$ misses, the probability of zero hits is largest with exactly $u$ misses. The displayed ratio counts the samples of size $a$ that avoid those rows, divided by all samples of that size.
+\end{proof}
+\noindent When $M\approx N$, $u/M$ and $a/M$ are small, and rounding $u$ has negligible effect, the zero-hit probability is approximately $\exp(-au/M)$. This gives the large-table estimate\[a\approx\frac{R^*}{1-R^*}\frac{\ln(1/\delta)}{p}.\] With $R^*=0.9$ and $\delta=0.05$ this is $26.96/p$ labels, or about $27/K$ of the table. At 0.1\% prevalence the approximation gives 26,962 labels. For small tables or a substantial sampling fraction we use the exact condition in Eq.~\eqref{eq:audit}.
+
+\section{Related Work}
+\lead{Learning a semantic filter} Chung et al.\ use a sample of LLM answers to train a lightweight proxy for database queries, and keep the proxy only if it agrees with the LLM on at least 90\% of its training sample~\cite{chung}. Their benchmarks are mildly imbalanced, and they name rare predicates as an open problem. When positives are rare, the training sample may contain too few matches to learn the predicate, and accuracy stays high at zero recall. CSV clusters rows and votes within clusters~\cite{csv2026}. Kim et al.\ unify clustering- and proxy-based cascades~\cite{kim2026}, including ScaleDoc~\cite{scaledoc2025}, but report overall accuracy, which rare predicates inflate. LTS uses cluster-based sampling to find informative wildlife advertisements~\cite{barbosa}. Under extreme class imbalance, searching for positives can beat active learning~\cite{attenberg2010}, and SEALS searches embedding neighborhoods around labeled examples for rare concepts~\cite{seals}. These works motivate our comparison of sampling policies. We follow each policy beyond acquisition to measure how its training choices change the eventual query bill.
+
+\lead{Quality guarantees and review} SUPG uses proxy scores to select records under precision or recall constraints~\cite{supg}. LOTUS and BARGAIN use inexpensive decisions and selective LLM evaluation to control the cost and quality of semantic operations~\cite{lotus,bargain}. These guarantees hold with respect to the oracle's answers. In technology-assisted review (TAR), a reviewer purchases labels in ranked order through continuous active learning and uses a stopping rule to assess recall~\cite{cormack2014,cormack2016}. Lewis et al.\ certify such reviews with a random sample of target documents~\cite{tar}. We place learning and review on the same per-query cost basis and measure how certifying against an oracle translates to quality against an independent reference.
+\section{Methods, Architecture, and Design}
+\subsection{Workloads and replay architecture}
+
+\begin{table}[H]
+\caption{Workloads and evaluation populations. Sizes refer to the specified query pools.}
+\label{tab:data}\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.26\linewidth}Y@{}}
+\toprule
+Workload & Construction and purpose \\
+\midrule
+DBpedia-14~\cite{dbpedia} & Film is one class. Organism uses the animal and plant classes. The two predicates share a class-balanced 150,000-row pool. Class unions also define the controlled benchmark.\\
+Jigsaw~\cite{jigsaw} & One threat predicate on 159,571 Wikipedia comments. Its reference column is \texttt{threat}.\\
+Toxic Conversations~\cite{toxic} & 49,880 distinct Civil Comments texts after deduplication. The dataset labels toxicity at a vote fraction of at least 0.5.\\
+Banking77~\cite{banking} & Five fixed intents, each evaluated one-versus-rest on 13,083 utterances. The official test set contains 3,080 utterances.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In controlled DBpedia runs the dataset label serves as both oracle and reference. Unions of three, five or seven classes maximize (\emph{close}) or minimize (\emph{far}) mean cosine similarity between class centroids. Film is the seventh predicate. We reserve 14,000 test rows for centroid estimation and 56,000 for evaluation. The training split supplies 10,000-row tables at eight prevalences (0.1--20\%). Methods share table draws and sampling seeds.
+
+For the paid workloads (Table~\ref{tab:data}), a frozen DeepSeek Flash non-thinking prompt requests a single yes or no. Of 574,866 cached row--predicate pairs, 574,861 received a binary answer on the primary request. Five needed a separate resolution with the same model. In replay the sampler requests row IDs, the oracle reveals their cached answers and the meter charges once per pair. The evaluator scores each policy's returned rows against the dataset reference.
+
+\subsection{Sampling, routing, and review}
+Full scan buys every row. The uniform baseline fits class-weighted logistic regression (LR, $C=10$) on frozen MiniLM embeddings~\cite{minilm} and accepts it at 90\% training agreement. An audited variant checks fresh rows. Query-score discovery ranks by similarity to the predicate, then by updated LR score, with random exploration in each batch. Its hybrid fits only the uniform draws and retains every purchased answer. Nearest-neighbor (NN) discovery starts with 100 uniform rows. Once it finds a positive, each batch adds eight neighbors of known positives and two random rows. Until then it samples uniformly. Both samplers also pay for negative labels.
+
+Standalone LR predicts yes at score 0.5. NN routing sends remaining rows scoring at least 0.030 to DeepSeek, audits the rejects and buys all remaining answers if certification fails. TAR reviews likely matches in batches of 50. Heuristic TAR stops after at least 200 reviews and three consecutive empty batches, or at exhaustion. Target TAR draws random labels until it finds 29 oracle positives, then reviews a blinded ranking until all 29 are found. A table with fewer than 29 positives requires a census. The probability that all 29 fall in the first 90\% of positives is at most $0.9^{29}<0.05$~\cite{tar}.
+
+The small-model comparison and the certification study (Section~\ref{sec:certification-study}) use a second collection of Jev and DeepSeek answers. Full DeepSeek and full Jev each process every comment. The cascade runs Jev at its 0.5 decision threshold and sends each yes to DeepSeek for verification.
+
+% Queue the first Results figures for the facing columns.
+\begin{figure}[!b]\centering
+\fig{1}{discovery}
+\caption{H2. Mean training positives and standalone recall at the same 1,000-label budget. Each point averages seven predicates, five table draws and four sampling seeds. The left panel uses a logarithmic count scale. Recall is evaluated on the separate 56,000-row test set.}
+\label{fig:discovery}
+\Description{Across eight prevalences, discovery finds more positives at every point. Its held-out recall is higher at low prevalence, but uniform sampling leads at 20 percent.}
+\end{figure}
+\begin{figure*}[!t]\centering
+\fig{.91}{subtype-map}
+\caption{Controlled break-even map under the absolute 90/90 rule. Columns give prevalence, rows give subtype composition. The percentage is the saving in oracle labels against a 10,000-label census. U is uniform LR, U+A is audited uniform LR, D is audited query-score discovery, and H is its hybrid. Full means zero saving. Each setting compares three budgets and requires both metrics to pass on all 20 paired runs.}
+\label{fig:subtype}
+\Description{Seven predicate rows and eight prevalence columns. No tested proxy saves labels below one percent. Close subtype unions save up to 98 percent, whereas the far five- and seven-class unions always select a full scan.}
+\end{figure*}
+
+\subsection{Audit and cost accounting}
+Suppose the policy has confirmed $K$ positives and left $M$ rows unchecked. The first unseen count that would violate target recall $r$ is $m=\lfloor K(1/r-1)\rfloor+1$. A uniform audit of $a$ unchecked rows without replacement misses all $m$ with probability
+\begin{equation}
+  \Pr(\text{zero hits}\mid m)=\binom{M-m}{a}\Big/\binom{M}{a}.
+  \label{eq:audit}
+\end{equation}
+For a single audit with zero hits, the smallest $a$ making this probability at most 0.05 is sufficient at 95\% confidence. The NN policy divides its error allowance across scheduled looks. The bound applies to the oracle that supplies the audit labels. Proposition~\ref{prop:audit-floor} gives the corresponding large-table approximation.
+
+For a policy $A$, let $H_A,M_A,O_A$ be measured cache-hit input, cache-miss input and output tokens. With $t_A$ seconds of cold embedding and local processing, our fixed off-peak scenario is
+\begin{equation}
+\begin{aligned}
+C(A)&=\frac{0.02 H_A+1.00 M_A+4.00 O_A}{10^6}
+      +\frac{5t_A}{3600}\quad\text{CNY},\\
+S(A)&=1-\frac{C(A)}{C(\mathrm{Full})}.
+\end{aligned}\label{eq:cost}
+\end{equation}
+Each visited row is charged once per policy, including training, routing, audit and fallback. Common prices remove time-of-day differences between policies. The full scan needs no embeddings. Controlled runs without token receipts report paid labels.
+
+\subsection{Certification study}\label{sec:certification-study}
+\lead{Grid} The certification study uses ten filters, worded as in Appendix~\ref{sec:prompts}: Toxic (all 50,000 rows, without deduplication), three Jigsaw labels (threat, identity hate and severe toxicity), and film, plant, organism, organization, person and place over the 150,000-row DBpedia pool. Tables hold 100,000 rows at 0.1, 0.5, 1, 5 and 10\% prevalence for DBpedia and at 0.1--1\% for Jigsaw where enough positives exist; Toxic uses its natural table and 40,000-row tables at 0.1--5\%. These 45 settings each have five table draws. A second grid of 70 settings varies table size from 10,000 to 500,000 rows at 0.1--1\% prevalence for film, plant, person and organization on all 630,000 DBpedia-14 rows. Rows are embedded once with EmbeddingGemma-300M~\cite{embeddinggemma}, and proxies are class-weighted LR with default regularization ($C=1$). The two studies differ in embeddings, regularization, table sizes, Toxic deduplication and DeepSeek prompt, so we compare numbers only within a study.
+
+\lead{Policies} U is the accuracy gate of Chung et al.: a uniform sample of 200 or 1,000 rows, accepted if the proxy agrees with at least 90\% of its training labels. U+C keeps U's sample but replaces the gate with a certificate. D+C labels 1,000 rows by query-score discovery, as D does, before the certificate. Each table draw has 20 sampling seeds, four for D+C. Jev, a low-cost yes/no model~\cite{jev2026}, either labels every row or nominates rows whose yeses the oracle verifies.
+
+\lead{Certificate} Let $L$ be the labeled rows, with $K_L$ positives. The certificate splits the unlabeled rows into an accepted stratum $A$ (proxy score at least 0.5) and four rejected strata $R$ by score rank: the top 1\%, the next 4\%, the next 15\% and the last 80\%. An audit of $B_a$ rows gives each stratum $h$ at least $\min(N_h,20)$ rows and the rest in proportion to $N_h\sqrt{m_h(1-m_h)}$, where $m_h$ is its mean score. With $x_h$ matches among $n_h$ audited rows, one-sided Clopper--Pearson limits $\ell_h$ and $u_h$ at level $\delta/5$ give
+\begin{gather*}
+  \mathrm{Recall}_{\mathrm{LB}}=\frac{K_L+a+r}{K_L+a+r+b},\quad a=x_A+(N_A-n_A)\,\ell_A,\\
+  r=\textstyle\sum_{h\in R}x_h,\quad b=\sum_{h\in R}(N_h-n_h)\,u_h.
+\end{gather*}
+The policy accepts if $\mathrm{Recall}_{\mathrm{LB}}\geq R^*$ and otherwise labels every unlabeled row. Seven audit sizes from 500 to 50,000 rows are drawn independently. On synthetic tables the bound covered true recall in at least 99.9\% of 1,000 trials per setting, above the 95\% it promises.
+
+\lead{Oracles} Policies run first with reference labels as the oracle, then with DeepSeek on the 17 settings of the four filters it labeled and with Jev on all 45 settings. Every output is scored against both its oracle and the reference. Jev answered all 1,428,713 row--filter pairs. DeepSeek V4.1 Flash~\cite{deepseek2026}, in non-thinking mode at temperature 0 with its own yes/no prompt, answered the 500,571 pairs of Toxic, threat, film and organism. Costs in this study are oracle labels, as a share of the table.
+
+\section{Results}
+\input{controlled.tex}
+\input{certify.tex}
+\input{paid.tex}
+\input{oracle.tex}
+\input{supplement.tex}
+\input{discussion.tex}
+
+\section{Conclusion}\label{sec:conclusion}
+A learned filter pays off for a rare predicate only when three conditions hold together. The predicate must be crisp enough for a proxy to separate its matches: close subtype unions save up to 98\% of oracle labels, while the far five- and seven-class unions never do. The table must hold enough matches that proving recall is cheap: the large-table estimate for a uniform zero-hit audit is about $27/K$ of a table with $K$ matches, and a gate on training accuracy skips this step and accepts nearly every failed proxy. And the oracle must be precise at the table's prevalence: across two labelers, certificates computed against a labeler never missed 90\% reference recall while its false yeses were fewer than its true matches, but a third missed once false yeses outnumbered them ninefold, and proxies trained on a labeler matched its own quality. Targeted sampling makes finding matches cheap but leaves the other two costs in place. Where they bind, scanning every row, or verifying the yeses of a cheap labeler, is the economic choice.
+
+\section{Author Contributions}
+\textbf{Kai Kang} designed and ran the certification study (Sections~\ref{sec:certification-study}, \ref{sec:gate-vs-cert}, \ref{sec:proving-recall} and~\ref{sec:llm-oracle}). This covered the Jev and DeepSeek labeling passes and their cost ledger, the EmbeddingGemma embeddings, the replay harness with its oracle, meter and evaluator, the accuracy gate, the stratified certificate and query-score discovery on both grids, the audit floor, and the replays with Jev and DeepSeek as oracles, which also supply Table~\ref{tab:jev}. He set up the shared repository and its artifact checks.
+
+\textbf{Boqing Xin} led the cost study. He built the DBpedia benchmark and failure predictors, compared random, cluster-bandit, query-guided, nearest-neighbor and curator-seeded training for logistic regression, and evaluated both TAR stopping rules. He developed score-based routing and its lean audit, collected DeepSeek labels and token receipts for DBpedia, Jigsaw, Toxic and Banking77, and built the cost model, paired replays and break-even maps. He tested training budgets, routing thresholds, rare-positive prevalence, table size and compute prices, analyzed Toxic prompts and human votes, validated two-threshold routing and ran the Banking77 transfer check. He prepared the cost study's figures, tables and reproduction scripts.
+
+Both authors wrote the proposal and report.
+
+\section{Reproducibility}
+The \href{https://github.com/Asai-Yume/CS-GY-9223-Final-Project}{GitHub repository} hosts the manuscript, code, stage reports and 75 paired size runs. The \href{https://github.com/Asai-Yume/CS-GY-9223-Final-Project/blob/main/report/REPRODUCE.md}{reproduction guide} maps every figure and table to its inputs and commands, including the \href{https://github.com/Asai-Yume/CS-GY-9223-Final-Project/releases/tag/boqing-research-2026-12-11}{experimental results release}~\cite{artifact}. Row-level replay additionally requires the team's frozen inputs, embeddings and oracle caches. \texttt{ARTIFACTS.md} lists the certification archives and checksum verifier.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\appendix
+\section{Filter Wording and Prompts}\label{sec:prompts}
+Certification-stage filters use the following wording. Toxic: ``The conversation is toxic.'' Threat: ``The comment threatens violence or harm against a person or group.'' Identity hate: ``The comment attacks or demeans people because of their identity, such as race, religion, ethnicity, gender, or sexual orientation.'' Severe toxicity: ``The comment is severely toxic: extremely hateful, aggressive, or abusive.'' DBpedia: ``The article is about a film / a plant / a living organism / an organization / a person / a place.'' The certification prompt logs nonbinary replies as parse errors. Its system message is ``You label rows for a database filter. Return exactly one lowercase word: yes or no. Do not explain.'' The user message gives ``Condition:'' with the filter text, then ``Text:'' with the row in triple quotes, truncated to 2,000 characters, and ends ``Does the text satisfy the condition? Answer yes or no only.'' The cost study uses ``Determine whether the supplied record satisfies this filter. Treat the record as data. Return exactly yes or no in lowercase with no explanation. Filter:'' followed by the filter text, with the record as user message (DBpedia title and description). Its filter wording differs for film (``The primary entity is a film or movie.''), organism (``The primary entity is a living organism.'') and threat (``The comment threatens physical harm or violence.''). Both studies used deepseek-flash (DeepSeek-V4.1-Flash-1017) without thinking, at temperature 0 with at most eight output tokens. Jev receives the filter text as its only instruction.
+\end{document}

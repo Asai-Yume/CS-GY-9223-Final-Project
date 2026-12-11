@@ -2,6 +2,8 @@
 
 This is the CS-GY 9223 final project of Kai Kang and Boqing Xin: a cost-and-quality study of proxy models and LLM/Jev oracles for rare semantic filters. It compares random-sample proxies, active discovery, certification, verification and fallbacks against calling an LLM or Jev on every row.
 
+[Read the merged report](report/project-6-report.pdf) · [Reproduce its figures and tables](report/REPRODUCE.md) · [Fixed-prevalence film size experiment](report/data/film-size-summary.csv)
+
 ## Setup
 
 Use Python 3.13 and [uv](https://docs.astral.sh/uv/). The commands are the same on Windows PowerShell, macOS and Linux; only the activation path differs.

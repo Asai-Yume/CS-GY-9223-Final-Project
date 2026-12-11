@@ -252,3 +252,7 @@ $0.042 per 1M input tokens (Jev output tokens are free).
 - Wrote J7 CSVs, `j7_oracle_noise_s3/s4` figures and the shared `j7-results.zip`; no API spend.
 - Full tests: **46 passed**; artifacts verify: **22 OK**.
 - J7 spend: **$0.0000**; cumulative unchanged at **$42.3919**, $12.6081 under the $55 cap.
+
+## Matched film size replay and merged report
+
+Boqing replayed the same 0.1% film query at three table sizes in 75 paired runs from the existing DeepSeek cache. Incremental API calls and spend were zero. The merged manuscript, data, scripts and exhibit index are in the report directory. [Experiment record](reports/B2.md) · [Reproduction guide](report/REPRODUCE.md)

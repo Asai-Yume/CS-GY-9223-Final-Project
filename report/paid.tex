@@ -1,0 +1,61 @@
+\subsection{How much does a paid query save?}
+\label{sec:real}
+
+\lead{Proposal target} Film alone admits a policy meeting absolute 90/90 in every run. Its full scan misses the precision target (89.4\%). Heuristic TAR reaches 94.3\% precision and 99.1\% recall for CNY 3.06, with no statistical stopping certificate. Requiring an oracle-relative certificate as well selects NN with the lean audit at CNY 3.80. The remaining rows in Table~\ref{tab:natural} measure savings against the secondary quality rule.
+
+NN sends 14,148 fewer rows to the LLM at the routing stage, despite auditing 900 more (Table~\ref{tab:stages}). Its 215 seconds of cold embedding and 4.3 seconds of local policy time add about CNY 0.30. Total savings against full scan reach 79.3\%.
+
+\lead{Table size at fixed rarity} We fixed film prevalence (0.1\%), DeepSeek prompt, training budget (1,000), NN routing cutoff (0.030) and audit. Within each of five 100,000-row draws we nested stratified subsets of 10,000 and 50,000 rows. The three sizes contain 10, 50 and 100 reference films. Five sampling seeds per draw yield 25 pairs per size. Reference labels were used only for table construction and evaluation.
+
+\begin{table}[!htbp]\centering\small
+\caption{Film at fixed 0.1\% prevalence. Paid rows are unique DeepSeek judgments purchased by NN. Full and NN are mean cold total costs (CNY). A win costs less than the paired scan with at most one percentage point loss in each reference metric.}
+\label{tab:film-size}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+Rows & Paid rows & Full & NN & Saving & Wins \\\midrule
+\tablerows{tables/film-size.tex}
+\bottomrule\end{tabular}
+\end{table}
+
+All 75 pairs met the full-relative quality rule, with 100\% reference recall and mean precision near 10\% for both arms. NN reviewed every row in 73 pairs. At 100,000 rows it saved CNY 0.115 on API calls and spent CNY 0.20 on cold local compute. Mean total cost exceeded full scan at every tested size (Table~\ref{tab:film-size}). The 500,000-row experiment uses reference labels (Table~\ref{tab:h3}); the DeepSeek crossover beyond 100,000 rows remains unmeasured.
+
+\begin{figure}[!htbp]\centering
+\fig{1}{film-budget}
+\caption{Historical 50,000-row film query at 1\% prevalence, original NN routing and audit. Standalone LR uses a separate 20,000-row development set at 1\%. Final quality uses the query table. Panel (a) starts where all five models fit. Panel (b) includes all 19 budgets and all outcomes.}
+\label{fig:budget}
+\Description{Standalone LR precision and recall change with the training budget, while final quality stays close to full scan. The complete query reaches its lowest measured API cost at 1,250 training labels.}
+\end{figure}
+
+From 500 to 5,000 labels, standalone recall rises from 93.2\% to 98.0\% and precision falls from 75.9\% to 73.6\%. Final precision stays near 97\%. API cost bottoms out at 1,250 labels (CNY 2.33) and rises to 2.64 at 5,000 (Figure~\ref{fig:budget}). Section~\ref{sec:supplement} extends this comparison across prevalence levels.
+
+\subsection{When the full LLM disagrees with human labels}
+\label{sec:toxic}
+Full DeepSeek flags 19,458 reference negatives on the 49,880-row Toxic pool and retrieves 3,157 of 3,961 positives. The original prompt asks whether \emph{the conversation is toxic}. Of 34,317 comments matched to a zero toxic-vote fraction, the model flags 12,545. Borderline votes alone cannot account for this gap. Identifying the cause would require an independent review of the disagreements and the labeling rubric.
+
+We tested whether routing could preserve this full scan's quality at lower cost. We chose score cutoffs on 10,000 development comments, froze them and evaluated ten seeds on 38,642 text-disjoint comments. Scores below 0.095 produce a provisional no, scores at least 0.750 a provisional yes. DeepSeek sees the middle, and the policy audits both automatically decided groups. Selection used existing development reference labels.
+
+\begin{table}[!htbp]
+\caption{Toxic confirmation set, 38,642 comments. Passes count seeds within one percentage point of full scan on both human metrics. All listed quality and cost values are means.}
+\label{tab:toxic}\centering\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}\toprule
+Policy (score cutoffs) & \shortstack[r]{Paid\\rows} & Precision & Recall & \shortstack[r]{Total\\CNY} & Passes\\\midrule
+\tablerows{tables/toxic.tex}
+\bottomrule\end{tabularx}
+\end{table}
+
+The two-sided policy saves 16.6\% on the confirmation batch (Table~\ref{tab:toxic}). A paired bootstrap resampling comments jointly across the fitted runs gives 95\% intervals of $[-0.14,+0.04]$ percentage points for the precision change and $[+0.60,+1.65]$ for recall. If the 10,000 development comments belong to the same 49,880-row job, including their scan and the 1,238 historical pilot comments yields CNY 4.78 versus 5.39 (11.4\% saving). If calibration is an external expense, the first comparable batch costs CNY 4.64 versus 4.17. Two batches of this size cover setup. Additional human annotation labor would change that calculation.
+
+\lead{Jev comparison} Table~\ref{tab:jev} evaluates TypeSafe AI's Jev 1.13.0 on the certification study's 50,000-comment Toxic pool (Section~\ref{sec:certification-study}). Its price model uses that study's list-price USD rates and aggregated token counts~\cite{artifact}.
+
+\begin{table}[!htbp]
+\caption{Toxic with Jev in the certification study. API-only USD estimates keep that study's two price schedules. Each Jev policy processes all 50,000 comments with Jev.}
+\label{tab:jev}\centering\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}\toprule
+Policy & \shortstack[r]{DeepSeek\\rows} & Precision & Recall & \shortstack[r]{Off-peak\\USD} & \shortstack[r]{Peak\\USD}\\\midrule
+\tablerows{tables/jev.tex}
+\bottomrule\end{tabularx}
+\end{table}
+
+The cascade removes 68.1\% of DeepSeek calls, yet costs more off peak, and recall drops 8.1 percentage points (Table~\ref{tab:jev}). Its peak saving is ineligible under the one-point quality rule. Jev also performs better on that study's film pool, with 98.7\% precision and 99.0\% recall against 82.6\% and 99.5\% for DeepSeek (Section~\ref{sec:llm-oracle}). Quality and cost are paired within each study because their pools and prompts differ.

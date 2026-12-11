@@ -1,0 +1,83 @@
+\subsection{Can a small sample learn the predicate?}
+\begin{table}[!htbp]
+\caption{H1. Predicting whether a uniform proxy reaches 90\% raw recall on its query table. Each fold holds out one complete predicate. Higher AUC and lower Brier score are better.}
+\label{tab:h1}\centering\small
+\renewcommand{\arraystretch}{1.07}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}\toprule
+Predictor inputs & ROC AUC & Brier score\\\midrule
+\tablerows{tables/h1.tex}
+\bottomrule\end{tabularx}
+\end{table}
+
+Across 16,800 configurations, expected positives per subtype (budget times prevalence divided by subtype count) predict success better than expected positives alone, 0.938 versus 0.869 AUC (Table~\ref{tab:h1}). A practical substitute uses the observed count and label purity among each positive's five nearest labeled neighbors. It achieves 0.944 without knowing prevalence or subtype count. These results support H1 in the controlled benchmark.
+
+At 0.1\% prevalence, discovery buys 5.37 positives on average versus 0.98 for uniform sampling. Held-out recall rises from 0.3\% to 13.6\% (Figure~\ref{fig:discovery}). At 20\%, discovery buys 810 positives versus 201, yet its recall trails uniform sampling, 70.6\% versus 91.7\%. Productive neighborhoods can leave other parts of a class poorly represented.
+
+\lead{Labels to reach 90\% held-out recall} We tested budgets of 200, 500 and 1,000. At 1\% prevalence, discovery reached the target in 40 of 140 trajectories (median successful first budget 500). Uniform sampling reached it once, at 1,000. At 0.1\%, neither succeeded. At 20\%, uniform succeeded 88 times versus 40 for discovery. H2 holds in part of the grid.
+
+\subsection{Where does each strategy pay off?}
+\label{sec:maps}
+Figure~\ref{fig:subtype} applies the absolute quality rule from Section~\ref{sec:problem} to the controlled tables. Figure~\ref{fig:payoff} applies the full-relative rule to the paid workloads. Each map reports the cheapest eligible choice in hindsight.
+
+A proxy uses fewer labels in 22 of 56 settings (Figure~\ref{fig:subtype}). At and below 0.5\%, the census is cheapest or tied in all seven rows. At 20\%, the close seven-class union saves 95\%, while the far seven-class union still selects the census. The map grades the final output on the query table, where reviewed answers are retained. TAR and NN routing enter the separately metered comparison below.
+
+\begin{figure}[!htbp]\centering
+\fig{1}{payoff-map}
+\caption{DeepSeek replay under the full-relative rule. Values are cold total CNY savings in Eq.~\ref{eq:cost}. Each cell pairs five table draws with five sampling seeds. DBpedia and Jigsaw tables contain 100,000 rows, Toxic tables 40,000. TAR-h and TAR-t denote heuristic and target TAR. NN denotes NN with audited routing. Hatching marks untested cells.}
+\label{fig:payoff}
+\Description{At 0.1 percent, heuristic TAR saves 90 percent on film. All three other workloads select full scan. The hatched cells were not measured.}
+\end{figure}
+
+At 0.1\% prevalence, heuristic TAR saves 90\% on film, while full scan wins on organism, threat and Toxic (Figure~\ref{fig:payoff}). The film result uses a heuristic stopping rule and measures quality relative to the full scan. An operator requiring a statistical certificate faces a different choice. The policies in this map were frozen before the separate Toxic optimization in Section~\ref{sec:toxic}.
+
+\subsection{What does it cost to verify recall?}
+\label{sec:audit}
+\begin{table}[H]
+\centering\small
+\caption{H3. Actual execution on the 500,000-row controlled film tables at 0.1\% prevalence. Gold labels provide the metered oracle. Means include failed audits and complete fallbacks.}
+\label{tab:h3}
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+Policy & Paid rows & \shortstack[r]{Share of\\table} & \shortstack[r]{Final\\recall} \\\midrule
+\tablerows{tables/audit.tex}
+\bottomrule\end{tabularx}
+\end{table}
+
+% Declare the two full-width comparisons before their discussion in the next section.
+\begin{table*}[!b]
+\caption{Main DeepSeek pools. Human precision/recall (\%) and cold total cost (CNY). Selection requires full-relative quality in all five seeds. Section~\ref{sec:toxic} evaluates the Toxic extension.}
+\label{tab:natural}\centering\small
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr rr lrrr@{}}\toprule
+& & &\multicolumn{2}{c}{Full scan}&\multicolumn{3}{c}{Selected policy}&\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-8}
+Filter & Rows & Positives & \pr{} & CNY & Method & \pr{} & CNY & Save (\%)\\\midrule
+\tablerows{tables/natural.tex}
+\bottomrule\end{tabular*}
+\end{table*}
+
+\begin{table*}[!b]
+\caption{Film, 150,000 rows. Matched 1,000-label training budgets, routing cutoff and lean audit. The only change is how training examples are acquired. Stage counts are mean unique paid rows.}
+\label{tab:stages}\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+Acquisition & Train & Route & Audit & Total rows & API CNY & Total CNY & \pr{} (\%)\\\midrule
+\tablerows{tables/film-stages.tex}
+\bottomrule\end{tabular*}
+\end{table*}
+
+Figure~\ref{fig:audit} applies Eq.~\ref{eq:audit} to the most favorable case, where the policy has already found every true positive.
+
+\begin{figure}[!htbp]\centering
+\fig{1}{audit-floor}
+\caption{Ideal single-look audit for 90\% recall at 95\% confidence. The audited fraction depends on table size even when prevalence is fixed. The cost of finding the presumed positives is additional.}
+\label{fig:audit}
+\Description{Four lines slope down as the table grows. With 0.1 percent positives, the share audited drops from about 78 percent at 10,000 rows to about 5 percent at 500,000 rows.}
+\end{figure}
+
+At 0.1\% prevalence, ten confirmed matches in 10,000 rows require a zero-hit audit of 7,756 rows. With 500 confirmed matches in 500,000 rows, the corresponding audit requires 26,018 rows (5.2\%). At $K=500$ the large-table estimate of Proposition~\ref{prop:audit-floor} is 5.4\%. At $K=10$ the exact finite-table calculation gives 77.6\%; the large-table estimate is outside its range of applicability. Both exceed a 1,000-label training budget. Actual policies can require more when they miss positives or inspect results at several checkpoints.
+
+With 1,000 training labels, query-score discovery retrieved or predicted 83.9\% of gold matches before auditing. Its audit consumed 10\% of the table on average. It ultimately bought every row, which explains its perfect final recall in Table~\ref{tab:h3}. NN routing with the lean audit bought 78.2\% of the table and achieved 99.7\% recall.
+
+For target TAR, finding 29 targets alone cost about 28,506 labels. The full review used 43,035 labels on average and reached 96.7\% recall. H3 holds in this setting. Target TAR still saves labels where the audited discovery proxy falls back.

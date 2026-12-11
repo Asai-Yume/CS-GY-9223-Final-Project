@@ -1,0 +1,27 @@
+% Certification study, part 1: accuracy gates, certificates and the cost of
+% proving recall. Sources: stage reports J3, J4 (with the J4b and J4c fixes)
+% and J5 in the repository.
+\subsection{Which proxies should a query trust?}\label{sec:gate-vs-cert}
+Chung et al.'s gate accepts almost every proxy that fails (Table~\ref{tab:decision-accuracy}). With reference labels as the oracle, it accepted 100\% of the certification study's proxies that missed 90\% recall with 200 training labels, and 99.6\% with 1,000. Only 27.2\% and 42.3\% of the proxies it accepted met the target. The cause is structural: a proxy that never says yes still has a training accuracy of about $1-p$. At 0.1\% prevalence, 77--85\% of the 200-row samples held no positive at all, and with 1,000 labels the accepted proxies recalled 1--31\% of the matches. Failure tracked the number of positives in the sample, as H1 predicts: it fell from 100\% of runs with at most two positives to 14.9\% with more than 20. As a reproduction check, the gate's proxies reach macro F1 0.740 on Toxic at natural prevalence, against 0.653 that Chung et al.\ report with LLM labels.
+
+The certificate never accepted a failing proxy in about 69,000 decisions, covering U+C at both sample sizes, D+C, seven audit sizes and 45 settings. Its price is rejecting good proxies. With 1,000 uniform labels and a 2,000-row audit, U+C accepted 10.7\% of runs and rejected 72.4\% of those that met the target. A 20,000-row audit cut the false rejects to 29.0\%, mostly outputs with recall between 0.90 and 0.95.
+
+\begin{table}[t]
+\caption{Decision accuracy with reference labels as the oracle, certification study. U is the accuracy gate, U+C the certificate on 1,000 uniform labels, and D+C the certificate after 1,000 discovery labels; $B_a$ is the audit size. A proxy is good if its would-be recall is at least 0.90. Accepted: share of proxies trusted. Precision: share of trusted proxies that are good. False acc.\ and false rej.: shares of bad proxies trusted and of good proxies refused. Acceptance conditions on a fitted proxy for U and includes all runs for U+C and D+C.}
+\label{tab:decision-accuracy}\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Policy & Accepted & Precision & False acc. & False rej.\\
+\midrule
+\tablerows{tables/decision-accuracy.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{How far above the floor do real audits sit?}\label{sec:proving-recall}
+Finding matches is not the bottleneck. In the certification study, query-score discovery found 12--55 times more positives per oracle label than uniform sampling. Within 1,000 labels it found 98.2\% of all matches of the DBpedia predicates at 0.1--0.5\% prevalence, and at least 92.6\% in every such setting. These are matches found in the table, not the held-out recall of a proxy trained on them (Figure~\ref{fig:discovery}). The advantage reverses as matches become common: at 5--10\% prevalence, D+C's output recall before any audit averaged 0.75--0.77, while 1,000 uniform labels gave at least 0.94 on every DBpedia predicate.
+
+Proving what discovery missed is the bottleneck, as H3 anticipates. On DBpedia at 0.1--0.5\%, 238 of 240 D+C outputs already met the target, yet a 20,000-row audit certified none at 0.1\% and 57 of 120 at 0.5\%. The smallest audit that certified at least half of the D+C runs was 50,000 rows for film and plant at 0.1\%, 1.9 times the floor of Proposition~\ref{prop:audit-floor}. At 0.5\% it was 20,000 rows for film, organism, person and plant (3.7 times the floor) and 50,000 for organization and place (9.3 times). On the size grid, the labeled share fell as tables grew at fixed prevalence (Spearman correlations of $-0.43$, $-0.89$ and $-0.86$ for D+C at 0.1, 0.5 and 1\%), but real audits sat well above the floor once outputs were imperfect. The median smallest certifying audit was 20,000 rows at $K=1{,}000$ matches, 7.4 times the floor, and 50,000 rows at $K=5{,}000$, 18.5 times. Settings with equal $K$ did not line up across prevalences, because prevalence still sets how many positives a fixed training sample sees. At $K=50$, the $27/K$ approximation is 54\% of the table. In this grid the median share labeled at the first certifying budget was 100\% for both U+C and D+C.
+
+Where proving costs more than it saves, verifying a cheap labeler's yeses is the alternative. At 0.1\% prevalence with reference labels as the oracle, the Jev cascade found 98\% of film matches with 198 oracle labels plus one Jev call per row, against 41\% recall and 38,620 labels for U with 1,000 training labels. On severe toxicity it found 96\% with 9,688 labels, against 55\% with 34,660. At 5--10\% prevalence the gate reached 99\% recall on crisp predicates with 200--1,000 labels and no per-row model calls.
