@@ -1,0 +1,7 @@
+predictor,auc,brier
+Training budget,0.520633198,0.139828461
+Prevalence,0.846666906,0.113402008
+Expected positives,0.869304795,0.109390825
+Expected positives per subtype,0.937929633,0.0798452629
+Observed positives + neighbor purity,0.943877373,0.072216692
+Observed positives per subtype + neighbor purity,0.946778956,0.07215536

@@ -50,3 +50,7 @@ The [research release](https://github.com/Asai-Yume/CS-GY-9223-Final-Project/rel
 | archive | bytes | SHA-256 | what it holds |
 |---|---:|---|---|
 | `j7-results.zip` | 298754 | `59e8f3b33cc8f0639cac1683c48f39f964607323157fc59f5df8c85a525996d8` | J7 CSVs (`j7_replay_cells`, `j7_noise`, `j7_cert_bins`, `j7_cert_split`, `j7_spearman`, `j7_crossings`, `j7_head_to_head`, `j7_mechanism`, `j7_chung`, `j7_numbers`) and the four `j7_oracle_noise_*` files |
+
+## Merged report and matched table-size results
+
+The manuscript directory includes the new run-level and summary CSVs for the 0.1% DBpedia film size comparison and the inputs for all paper figures and tables. The report release contains the PDF and editable LaTeX source. Individual rows, oracle responses and embeddings are kept in the team caches. [Report and source](https://github.com/Asai-Yume/CS-GY-9223-Final-Project/releases/tag/project-6-report-v4) · [Experiment record](reports/B2.md) · [Reproduction guide](report/REPRODUCE.md)

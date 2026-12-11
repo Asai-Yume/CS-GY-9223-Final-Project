@@ -1,0 +1,24 @@
+\subsection{Training examples, budgets, and prevalence}
+\label{sec:supplement}
+Two earlier film experiments distinguish the effect of choosing training examples from the effect of paying for additional ones. Both use DeepSeek as the source of training answers. Their historical prompt and original audits differ from those used on the main 150,000-row pool.
+
+\begin{figure*}[!tb]\centering
+\fig{.91}{film-budget-map}
+\caption{Historical NN experiment on 50,000-row film tables. Eight of 19 measured budgets are shown at five training prevalences. Left, mean standalone F1 on the same separate 1\%-film development set. A star marks fewer than five defined runs, and n/a means none. Right, mean API savings against scanning the matching query table, including all failed runs. Cells show percentages rounded to the nearest integer.}
+\label{fig:budgetgrid}
+\Description{At 1,250 labels the standalone F1 is about 71 percent for a 0.1 percent training prevalence and 86 percent for a 1 percent prevalence. The corresponding savings are about zero and 74 percent.}
+\end{figure*}
+
+\begin{table}[H]
+\caption{Candidate acquisition methods at 1,000 labels on a 10,000-row training table with 1\% films. Standalone LR is evaluated against dataset labels on 20,000 separate records at 1\% prevalence. The positive range and mean quality summarize five paired runs.}
+\label{tab:curation}\centering\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}\toprule
+Training selection & \shortstack[r]{Training\\yes labels} & Precision & Recall\\\midrule
+\tablerows{tables/curation.tex}
+\bottomrule\end{tabularx}
+\end{table}
+
+The cluster bandit concentrates on clusters with a high observed yield. The query-guided variant retrieves examples near descriptions of films and easily confused entities. For the curator comparison, an AI acting as a human reader selected 100 of 180 candidates without seeing either label source. The same 100 were reused, then uniform sampling or NN supplied 900 more. The selection covered likely films, hard negatives such as soundtracks, and ordinary negatives. All training labels still came from DeepSeek. The curator improved standalone recall, but even the strongest row in Table~\ref{tab:curation} fell short of 90\% precision.
+
+At 1,250 labels and 0.1\% prevalence, defined standalone models reach about 71\% F1 on the common development set, yet the policy saves essentially nothing on the query table. At 1\% prevalence, the corresponding values are 86\% F1 and 74\% API savings (Figure~\ref{fig:budgetgrid}). Reviewing the saved calls alongside the raw classifier score explains why spending more on training sometimes has little return.

@@ -1,0 +1,17 @@
+prevalence,method,trajectories,reached,median_first_budget_if_reached
+0.001,Discovery,140,0,
+0.001,Random,140,0,
+0.0025,Discovery,140,0,
+0.0025,Random,140,0,
+0.005,Discovery,140,0,
+0.005,Random,140,0,
+0.01,Discovery,140,40,500
+0.01,Random,140,1,1000
+0.025,Discovery,140,40,200
+0.025,Random,140,26,1000
+0.05,Discovery,140,57,500
+0.05,Random,140,43,500
+0.1,Discovery,140,41,500
+0.1,Random,140,77,500
+0.2,Discovery,140,40,500
+0.2,Random,140,88,200
